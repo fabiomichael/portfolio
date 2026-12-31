@@ -99,6 +99,8 @@ const SERVICE_ICONS = {
 
 export function ServicesBento({ projects, onSelectProject }: ServicesBentoProps) {
   const [activeService, setActiveService] = useState<CategoryKey>('social-media');
+  const [isCardHovered, setIsCardHovered] = useState(false);
+  const [externalInteractTick, setExternalInteractTick] = useState(0);
   const workflowRef = useRef<HTMLDivElement>(null);
   const trackFillRef = useRef<HTMLDivElement>(null);
   const isMobile = isMobileOrTouch();
@@ -202,16 +204,25 @@ export function ServicesBento({ projects, onSelectProject }: ServicesBentoProps)
                   }}
                   onMouseEnter={() => {
                     if (isFinePointer()) {
+                      setIsCardHovered(true);
                       setActiveService(service.id);
                     }
                   }}
-                  onClick={() => setActiveService(service.id)}
+                  onMouseLeave={() => {
+                    if (isFinePointer()) {
+                      setIsCardHovered(false);
+                    }
+                  }}
+                  onClick={() => {
+                    setActiveService(service.id);
+                    setExternalInteractTick((t) => t + 1);
+                  }}
                 >
                   <GlareCard
                     tilt
                     maxTilt={5}
                     bottomBleed
-                    className={`h-full cursor-pointer p-5 transition-all duration-250 sm:p-7 ${
+                    className={`h-full cursor-pointer p-5 transition-[border-color,box-shadow] duration-250 sm:p-7 ${
                       isSelected
                         ? 'border-indigo-400/60 shadow-[inset_0_1px_0_rgba(255,255,255,0.28),0_26px_60px_-20px_rgba(79,70,229,0.55)]'
                         : ''
@@ -279,7 +290,7 @@ export function ServicesBento({ projects, onSelectProject }: ServicesBentoProps)
           <div className="relative border-0 bg-transparent pt-4 shadow-none lg:col-span-6 lg:pt-0">
             <div
               aria-hidden="true"
-              className="pointer-events-none absolute left-1/2 top-1/3 z-0 h-[260px] w-[280px] -translate-x-1/2 -translate-y-1/2 rounded-full md:blur-[90px] lg:h-[340px] lg:w-[380px]"
+              className="pointer-events-none absolute left-1/2 top-1/3 z-0 hidden h-[260px] w-[280px] -translate-x-1/2 -translate-y-1/2 rounded-full md:block md:blur-[90px] lg:h-[340px] lg:w-[380px]"
               style={{
                 background:
                   'radial-gradient(circle, rgba(37, 99, 235, 0.14) 0%, transparent 74%)',
@@ -291,6 +302,8 @@ export function ServicesBento({ projects, onSelectProject }: ServicesBentoProps)
                 onSelectService={setActiveService}
                 projects={projects}
                 onSelectProject={onSelectProject}
+                externalHoverPaused={isCardHovered}
+                externalInteractionTick={externalInteractTick}
               />
             </div>
           </div>
