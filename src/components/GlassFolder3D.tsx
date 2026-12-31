@@ -46,11 +46,14 @@ const VAULT_CATEGORIES: Array<{
   mobileLabelEn: string;
   labelAr: string;
 }> = [
-  { key: 'book-covers', num: '01', labelEn: 'Book Covers', mobileLabelEn: 'Covers', labelAr: 'أغلفة مذكرات وكتب' },
-  { key: 'social-media', num: '02', labelEn: 'Social Media', mobileLabelEn: 'Social', labelAr: 'بوستات وإعلانات' },
+  { key: 'social-media', num: '01', labelEn: 'Social Media', mobileLabelEn: 'Social', labelAr: 'بوستات وإعلانات' },
+  { key: 'book-covers', num: '02', labelEn: 'Book Covers', mobileLabelEn: 'Covers', labelAr: 'أغلفة مذكرات وكتب' },
   { key: 'thumbnails', num: '03', labelEn: 'YouTube Thumbnails', mobileLabelEn: 'Thumbnails', labelAr: 'ثامبنيلز يوتيوب' },
   { key: 'social-branding', num: '04', labelEn: 'Facebook Branding', mobileLabelEn: 'Branding', labelAr: 'هوية بصرية' },
 ];
+
+const FOLDER_AUTO_CYCLE_MS = 3500;
+const FOLDER_MANUAL_PAUSE_MS = 7000;
 
 function getFanCardLayout(idx: number, isWideCard: boolean, isMobileVw: boolean) {
   const isCenter = idx === 0;
@@ -100,10 +103,13 @@ export function GlassFolder3D({
   onJumpToCategory,
   onSelectProject,
 }: GlassFolder3DProps) {
-  const [activeCat, setActiveCat] = useState<CategoryKey>('book-covers');
+  const [activeCat, setActiveCat] = useState<CategoryKey>('social-media');
   const [isHovered, setIsHovered] = useState(false);
+  const [isPillsHovered, setIsPillsHovered] = useState(false);
+  const [isManualCyclePaused, setIsManualCyclePaused] = useState(false);
   const [scrollOpen, setScrollOpen] = useState(false);
   const [isAmbientRunning, setIsAmbientRunning] = useState(false);
+  const [isSectionActive, setIsSectionActive] = useState(false);
   const [isMobileVw, setIsMobileVw] = useState<boolean>(() =>
     typeof window !== 'undefined' ? window.innerWidth < 640 : false
   );
@@ -119,34 +125,81 @@ export function GlassFolder3D({
   const sectionRef = useRef<HTMLElement>(null);
   const stageRef = useRef<HTMLDivElement>(null);
   const frontSheenRef = useRef<HTMLDivElement>(null);
+  const manualPauseTimerRef = useRef<number>(0);
   const prefersReduced = useReducedMotion();
 
-  // Pause mobile 3D ambient animation automatically when off-screen or tab is hidden
+  useEffect(() => () => window.clearTimeout(manualPauseTimerRef.current), []);
+
+  // Pause mobile 3D ambient animation & auto-cycling when off-screen or tab is hidden
   useEffect(() => {
-    const el = stageRef.current;
-    if (!el || prefersReduced) {
-      setIsAmbientRunning(false);
-      return;
-    }
+    const stageEl = stageRef.current;
+    const secEl = sectionRef.current;
+    if (!stageEl || !secEl) return;
 
-    let inView = false;
-    const syncState = () => setIsAmbientRunning(inView && !document.hidden);
+    let stageInView = false;
+    let sectionInView = false;
 
-    const observer = new IntersectionObserver(
+    const syncState = () => {
+      const visibleTab = !document.hidden;
+      setIsAmbientRunning(!prefersReduced && stageInView && visibleTab);
+      setIsSectionActive(!prefersReduced && sectionInView && visibleTab);
+    };
+
+    const stageObserver = new IntersectionObserver(
       (entries) => {
-        inView = entries[0]?.isIntersecting ?? false;
+        stageInView = entries[0]?.isIntersecting ?? false;
         syncState();
       },
       { threshold: 0.05 }
     );
-    observer.observe(el);
+    const sectionObserver = new IntersectionObserver(
+      (entries) => {
+        sectionInView = entries[0]?.isIntersecting ?? false;
+        syncState();
+      },
+      { threshold: 0.15 }
+    );
 
+    stageObserver.observe(stageEl);
+    sectionObserver.observe(secEl);
     document.addEventListener('visibilitychange', syncState);
+
     return () => {
-      observer.disconnect();
+      stageObserver.disconnect();
+      sectionObserver.disconnect();
       document.removeEventListener('visibilitychange', syncState);
     };
   }, [prefersReduced]);
+
+  // Smooth auto-cycling through all 4 categories (Social -> Covers -> Thumbnails -> Branding)
+  useEffect(() => {
+    if (
+      prefersReduced ||
+      !isSectionActive ||
+      isHovered ||
+      isPillsHovered ||
+      isManualCyclePaused
+    ) {
+      return;
+    }
+    const id = window.setInterval(() => {
+      setActiveCat((prev) => {
+        const idx = VAULT_CATEGORIES.findIndex((c) => c.key === prev);
+        return VAULT_CATEGORIES[(idx + 1) % VAULT_CATEGORIES.length].key;
+      });
+    }, FOLDER_AUTO_CYCLE_MS);
+
+    return () => window.clearInterval(id);
+  }, [prefersReduced, isSectionActive, isHovered, isPillsHovered, isManualCyclePaused]);
+
+  const handleSelectCategory = (key: CategoryKey) => {
+    setActiveCat(key);
+    setIsManualCyclePaused(true);
+    window.clearTimeout(manualPauseTimerRef.current);
+    manualPauseTimerRef.current = window.setTimeout(() => {
+      setIsManualCyclePaused(false);
+    }, FOLDER_MANUAL_PAUSE_MS);
+  };
 
   const categoryProjects = useMemo(
     () => projects.filter((p) => p.category === activeCat),
@@ -285,7 +338,14 @@ export function GlassFolder3D({
             </p>
 
             {/* 4 Interactive Category Switcher Pills */}
-            <div className="mt-6 grid w-full max-w-lg grid-cols-2 gap-2.5 sm:mt-7">
+            <div
+              data-vault-pills
+              onMouseEnter={() => {
+                if (isFinePointer()) setIsPillsHovered(true);
+              }}
+              onMouseLeave={() => setIsPillsHovered(false)}
+              className="mt-6 grid w-full max-w-lg grid-cols-2 gap-2.5 sm:mt-7"
+            >
               {VAULT_CATEGORIES.map((cat) => {
                 const selected = cat.key === activeCat;
                 return (
@@ -293,7 +353,7 @@ export function GlassFolder3D({
                     key={cat.key}
                     type="button"
                     aria-pressed={selected}
-                    onClick={() => setActiveCat(cat.key)}
+                    onClick={() => handleSelectCategory(cat.key)}
                     className={`press-tactile relative flex min-h-[54px] items-center justify-between gap-2 overflow-hidden rounded-2xl border px-3 py-2.5 text-right transition-all sm:px-4 sm:py-3 ${
                       selected
                         ? 'border-indigo-300/55 bg-indigo-500/18 text-white shadow-[inset_0_1px_0_rgba(255,255,255,0.36),0_12px_32px_-10px_rgba(99,102,241,0.65)]'
@@ -336,10 +396,10 @@ export function GlassFolder3D({
                 <button
                   type="button"
                   onClick={() => onJumpToCategory(activeCat)}
-                  className="roll-trigger press-tactile font-ar-body inline-flex min-h-[46px] items-center gap-2.5 rounded-full bg-gradient-to-l from-[#2563EB] via-[#4F46E5] to-[#0EA5E9] px-6 py-2.5 text-[15px] font-semibold text-white shadow-[inset_0_1px_0_rgba(255,255,255,0.42),0_12px_32px_-8px_rgba(79,70,229,0.75)] hover:brightness-110"
+                  className="roll-trigger press-tactile font-ar-body inline-flex min-h-[46px] min-w-[292px] items-center justify-center gap-2.5 rounded-full bg-gradient-to-l from-[#2563EB] via-[#4F46E5] to-[#0EA5E9] px-6 py-2.5 text-[15px] font-semibold text-white shadow-[inset_0_1px_0_rgba(255,255,255,0.42),0_12px_32px_-8px_rgba(79,70,229,0.75)] hover:brightness-110"
                 >
                   <RollText>{`شوف كل شغل ${currentCatMeta.labelAr}`}</RollText>
-                  <ArrowDownLeft className="h-4 w-4" aria-hidden="true" />
+                  <ArrowDownLeft className="h-4 w-4 shrink-0" aria-hidden="true" />
                 </button>
               </LiquidGlass>
             </div>
@@ -535,8 +595,8 @@ export function GlassFolder3D({
                         </div>
 
                         <div className="font-en-ui flex items-center justify-between border-t border-white/[0.08] pt-2 text-[8px] font-bold uppercase tracking-[0.1em] text-slate-200/85 sm:pt-3 sm:text-[10.5px] sm:tracking-[0.22em]">
-                          <span>COVERS</span>
                           <span>SOCIAL</span>
+                          <span>COVERS</span>
                           <span>THUMBNAILS</span>
                           <span className="pr-11 sm:pr-16">BRANDING</span>
                         </div>
