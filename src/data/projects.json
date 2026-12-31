@@ -1,0 +1,1179 @@
+{
+  "generatedAt": "2026-12-29T15:29:06.550433+00:00",
+  "profile": {
+    "exists": true,
+    "path": "/profile.webp",
+    "width": 1200,
+    "height": 1200
+  },
+  "stats": {
+    "totalProjects": 32,
+    "totalViews": 39,
+    "featuredCount": 6,
+    "bookCoversCount": 11,
+    "socialAndYoutubeCount": 21,
+    "printCount": 11,
+    "digitalCount": 21,
+    "byCategory": [
+      {
+        "key": "book-covers",
+        "labelAr": "أغلفة كتب وملازم",
+        "count": 11
+      },
+      {
+        "key": "social-media",
+        "labelAr": "إعلانات وسوشيال ميديا",
+        "count": 12
+      },
+      {
+        "key": "thumbnails",
+        "labelAr": "صور يوتيوب مصغّرة",
+        "count": 6
+      },
+      {
+        "key": "social-branding",
+        "labelAr": "كفرات وبروفايل فيسبوك",
+        "count": 3
+      }
+    ],
+    "byOrientation": {
+      "portrait": 19,
+      "landscape": 10,
+      "square": 3
+    },
+    "byFormat": {
+      "printCovers": 11,
+      "socialPosts": 12,
+      "ytThumbnails": 6,
+      "fbCovers": 2,
+      "fbProfiles": 1
+    }
+  },
+  "projects": [
+    {
+      "id": "item_0118",
+      "title": "غلاف كتاب مفرود كامل للطباعة #08",
+      "category": "book-covers",
+      "categoryLabelAr": "أغلفة كتب وملازم",
+      "subtype": "standard",
+      "featured": false,
+      "layoutType": "spread",
+      "isPrint": true,
+      "aspectRatio": 1.4142,
+      "width": 4961,
+      "height": 3508,
+      "orientation": "landscape",
+      "viewCount": 1,
+      "views": {
+        "spread": {
+          "thumb": "/portfolio/thumb_item_0118_spread.webp",
+          "full": "/portfolio/full_item_0118_spread.webp",
+          "width": 4961,
+          "height": 3508,
+          "thumbWidth": 720,
+          "thumbHeight": 509,
+          "fullWidth": 1920,
+          "fullHeight": 1358,
+          "aspectRatio": 1.4142
+        },
+        "main": {
+          "thumb": "/portfolio/thumb_item_0118_spread.webp",
+          "full": "/portfolio/full_item_0118_spread.webp",
+          "width": 4961,
+          "height": 3508,
+          "thumbWidth": 720,
+          "thumbHeight": 509,
+          "fullWidth": 1920,
+          "fullHeight": 1358,
+          "aspectRatio": 1.4142
+        }
+      },
+      "notes": "",
+      "year": 2026
+    },
+    {
+      "id": "item_0172",
+      "title": "غلاف ملزمة ومذكرة تعليمية #09",
+      "category": "book-covers",
+      "categoryLabelAr": "أغلفة كتب وملازم",
+      "subtype": "standard",
+      "featured": false,
+      "layoutType": "single",
+      "isPrint": true,
+      "aspectRatio": 0.707,
+      "width": 2480,
+      "height": 3508,
+      "orientation": "portrait",
+      "viewCount": 1,
+      "views": {
+        "main": {
+          "thumb": "/portfolio/thumb_item_0172.webp",
+          "full": "/portfolio/full_item_0172.webp",
+          "width": 2480,
+          "height": 3508,
+          "thumbWidth": 509,
+          "thumbHeight": 720,
+          "fullWidth": 1357,
+          "fullHeight": 1920,
+          "aspectRatio": 0.707
+        }
+      },
+      "notes": "",
+      "year": 2026
+    },
+    {
+      "id": "item_0192",
+      "title": "غلاف ملزمة ومذكرة تعليمية #10",
+      "category": "book-covers",
+      "categoryLabelAr": "أغلفة كتب وملازم",
+      "subtype": "standard",
+      "featured": false,
+      "layoutType": "single",
+      "isPrint": true,
+      "aspectRatio": 0.707,
+      "width": 2480,
+      "height": 3508,
+      "orientation": "portrait",
+      "viewCount": 1,
+      "views": {
+        "main": {
+          "thumb": "/portfolio/thumb_item_0192.webp",
+          "full": "/portfolio/full_item_0192.webp",
+          "width": 2480,
+          "height": 3508,
+          "thumbWidth": 509,
+          "thumbHeight": 720,
+          "fullWidth": 1357,
+          "fullHeight": 1920,
+          "aspectRatio": 0.707
+        }
+      },
+      "notes": "",
+      "year": 2026
+    },
+    {
+      "id": "item_1011",
+      "title": "غلاف ملزمة ومذكرة تعليمية #11",
+      "category": "book-covers",
+      "categoryLabelAr": "أغلفة كتب وملازم",
+      "subtype": "standard",
+      "featured": false,
+      "layoutType": "single",
+      "isPrint": true,
+      "aspectRatio": 0.707,
+      "width": 2480,
+      "height": 3508,
+      "orientation": "portrait",
+      "viewCount": 1,
+      "views": {
+        "main": {
+          "thumb": "/portfolio/thumb_item_1011.webp",
+          "full": "/portfolio/full_item_1011.webp",
+          "width": 2480,
+          "height": 3508,
+          "thumbWidth": 509,
+          "thumbHeight": 720,
+          "fullWidth": 1357,
+          "fullHeight": 1920,
+          "aspectRatio": 0.707
+        }
+      },
+      "notes": "",
+      "year": 2026
+    },
+    {
+      "id": "pair_001",
+      "title": "غلاف كتاب ومذكرة تعليمية (وش وضهر) #01",
+      "category": "book-covers",
+      "categoryLabelAr": "أغلفة كتب وملازم",
+      "subtype": "standard",
+      "featured": true,
+      "layoutType": "front_back_pair",
+      "isPrint": true,
+      "aspectRatio": 0.7213,
+      "width": 2598,
+      "height": 3602,
+      "orientation": "portrait",
+      "viewCount": 2,
+      "views": {
+        "main": {
+          "thumb": "/portfolio/thumb_pair_001_front.webp",
+          "full": "/portfolio/full_pair_001_front.webp",
+          "width": 2598,
+          "height": 3602,
+          "thumbWidth": 519,
+          "thumbHeight": 720,
+          "fullWidth": 1385,
+          "fullHeight": 1920,
+          "aspectRatio": 0.7213
+        },
+        "front": {
+          "thumb": "/portfolio/thumb_pair_001_front.webp",
+          "full": "/portfolio/full_pair_001_front.webp",
+          "width": 2598,
+          "height": 3602,
+          "thumbWidth": 519,
+          "thumbHeight": 720,
+          "fullWidth": 1385,
+          "fullHeight": 1920,
+          "aspectRatio": 0.7213
+        },
+        "back": {
+          "thumb": "/portfolio/thumb_pair_001_back.webp",
+          "full": "/portfolio/full_pair_001_back.webp",
+          "width": 2598,
+          "height": 3602,
+          "thumbWidth": 519,
+          "thumbHeight": 720,
+          "fullWidth": 1385,
+          "fullHeight": 1920,
+          "aspectRatio": 0.7213
+        }
+      },
+      "notes": "",
+      "year": 2026
+    },
+    {
+      "id": "pair_002",
+      "title": "غلاف كتاب ومذكرة تعليمية (وش وضهر) #02",
+      "category": "book-covers",
+      "categoryLabelAr": "أغلفة كتب وملازم",
+      "subtype": "standard",
+      "featured": true,
+      "layoutType": "front_back_pair",
+      "isPrint": true,
+      "aspectRatio": 0.7213,
+      "width": 2598,
+      "height": 3602,
+      "orientation": "portrait",
+      "viewCount": 2,
+      "views": {
+        "main": {
+          "thumb": "/portfolio/thumb_pair_002_front.webp",
+          "full": "/portfolio/full_pair_002_front.webp",
+          "width": 2598,
+          "height": 3602,
+          "thumbWidth": 519,
+          "thumbHeight": 720,
+          "fullWidth": 1385,
+          "fullHeight": 1920,
+          "aspectRatio": 0.7213
+        },
+        "front": {
+          "thumb": "/portfolio/thumb_pair_002_front.webp",
+          "full": "/portfolio/full_pair_002_front.webp",
+          "width": 2598,
+          "height": 3602,
+          "thumbWidth": 519,
+          "thumbHeight": 720,
+          "fullWidth": 1385,
+          "fullHeight": 1920,
+          "aspectRatio": 0.7213
+        },
+        "back": {
+          "thumb": "/portfolio/thumb_pair_002_back.webp",
+          "full": "/portfolio/full_pair_002_back.webp",
+          "width": 2598,
+          "height": 3602,
+          "thumbWidth": 519,
+          "thumbHeight": 720,
+          "fullWidth": 1385,
+          "fullHeight": 1920,
+          "aspectRatio": 0.7213
+        }
+      },
+      "notes": "",
+      "year": 2026
+    },
+    {
+      "id": "pair_003",
+      "title": "غلاف كتاب ومذكرة تعليمية (وش وضهر) #03",
+      "category": "book-covers",
+      "categoryLabelAr": "أغلفة كتب وملازم",
+      "subtype": "standard",
+      "featured": true,
+      "layoutType": "front_back_pair",
+      "isPrint": true,
+      "aspectRatio": 1.4286,
+      "width": 3543,
+      "height": 2480,
+      "orientation": "landscape",
+      "viewCount": 2,
+      "views": {
+        "main": {
+          "thumb": "/portfolio/thumb_pair_003_front.webp",
+          "full": "/portfolio/full_pair_003_front.webp",
+          "width": 3543,
+          "height": 2480,
+          "thumbWidth": 720,
+          "thumbHeight": 504,
+          "fullWidth": 1920,
+          "fullHeight": 1344,
+          "aspectRatio": 1.4286
+        },
+        "front": {
+          "thumb": "/portfolio/thumb_pair_003_front.webp",
+          "full": "/portfolio/full_pair_003_front.webp",
+          "width": 3543,
+          "height": 2480,
+          "thumbWidth": 720,
+          "thumbHeight": 504,
+          "fullWidth": 1920,
+          "fullHeight": 1344,
+          "aspectRatio": 1.4286
+        },
+        "back": {
+          "thumb": "/portfolio/thumb_pair_003_back.webp",
+          "full": "/portfolio/full_pair_003_back.webp",
+          "width": 3543,
+          "height": 2480,
+          "thumbWidth": 720,
+          "thumbHeight": 504,
+          "fullWidth": 1920,
+          "fullHeight": 1344,
+          "aspectRatio": 1.4286
+        }
+      },
+      "notes": "",
+      "year": 2026
+    },
+    {
+      "id": "pair_004",
+      "title": "غلاف كتاب ومذكرة تعليمية (وش وضهر) #04",
+      "category": "book-covers",
+      "categoryLabelAr": "أغلفة كتب وملازم",
+      "subtype": "standard",
+      "featured": false,
+      "layoutType": "front_back_pair",
+      "isPrint": true,
+      "aspectRatio": 0.7213,
+      "width": 2598,
+      "height": 3602,
+      "orientation": "portrait",
+      "viewCount": 2,
+      "views": {
+        "main": {
+          "thumb": "/portfolio/thumb_pair_004_front.webp",
+          "full": "/portfolio/full_pair_004_front.webp",
+          "width": 2598,
+          "height": 3602,
+          "thumbWidth": 519,
+          "thumbHeight": 720,
+          "fullWidth": 1385,
+          "fullHeight": 1920,
+          "aspectRatio": 0.7213
+        },
+        "front": {
+          "thumb": "/portfolio/thumb_pair_004_front.webp",
+          "full": "/portfolio/full_pair_004_front.webp",
+          "width": 2598,
+          "height": 3602,
+          "thumbWidth": 519,
+          "thumbHeight": 720,
+          "fullWidth": 1385,
+          "fullHeight": 1920,
+          "aspectRatio": 0.7213
+        },
+        "back": {
+          "thumb": "/portfolio/thumb_pair_004_back.webp",
+          "full": "/portfolio/full_pair_004_back.webp",
+          "width": 2598,
+          "height": 3602,
+          "thumbWidth": 519,
+          "thumbHeight": 720,
+          "fullWidth": 1385,
+          "fullHeight": 1920,
+          "aspectRatio": 0.7213
+        }
+      },
+      "notes": "",
+      "year": 2026
+    },
+    {
+      "id": "pair_005",
+      "title": "غلاف كتاب ومذكرة تعليمية (وش وضهر) #05",
+      "category": "book-covers",
+      "categoryLabelAr": "أغلفة كتب وملازم",
+      "subtype": "standard",
+      "featured": false,
+      "layoutType": "front_back_pair",
+      "isPrint": true,
+      "aspectRatio": 0.7213,
+      "width": 2598,
+      "height": 3602,
+      "orientation": "portrait",
+      "viewCount": 2,
+      "views": {
+        "main": {
+          "thumb": "/portfolio/thumb_pair_005_front.webp",
+          "full": "/portfolio/full_pair_005_front.webp",
+          "width": 2598,
+          "height": 3602,
+          "thumbWidth": 519,
+          "thumbHeight": 720,
+          "fullWidth": 1385,
+          "fullHeight": 1920,
+          "aspectRatio": 0.7213
+        },
+        "front": {
+          "thumb": "/portfolio/thumb_pair_005_front.webp",
+          "full": "/portfolio/full_pair_005_front.webp",
+          "width": 2598,
+          "height": 3602,
+          "thumbWidth": 519,
+          "thumbHeight": 720,
+          "fullWidth": 1385,
+          "fullHeight": 1920,
+          "aspectRatio": 0.7213
+        },
+        "back": {
+          "thumb": "/portfolio/thumb_pair_005_back.webp",
+          "full": "/portfolio/full_pair_005_back.webp",
+          "width": 2598,
+          "height": 3602,
+          "thumbWidth": 519,
+          "thumbHeight": 720,
+          "fullWidth": 1385,
+          "fullHeight": 1920,
+          "aspectRatio": 0.7213
+        }
+      },
+      "notes": "",
+      "year": 2026
+    },
+    {
+      "id": "pair_006",
+      "title": "غلاف كتاب ومذكرة تعليمية (وش وضهر) #06",
+      "category": "book-covers",
+      "categoryLabelAr": "أغلفة كتب وملازم",
+      "subtype": "standard",
+      "featured": false,
+      "layoutType": "front_back_pair",
+      "isPrint": true,
+      "aspectRatio": 0.7213,
+      "width": 2598,
+      "height": 3602,
+      "orientation": "portrait",
+      "viewCount": 2,
+      "views": {
+        "main": {
+          "thumb": "/portfolio/thumb_pair_006_front.webp",
+          "full": "/portfolio/full_pair_006_front.webp",
+          "width": 2598,
+          "height": 3602,
+          "thumbWidth": 519,
+          "thumbHeight": 720,
+          "fullWidth": 1385,
+          "fullHeight": 1920,
+          "aspectRatio": 0.7213
+        },
+        "front": {
+          "thumb": "/portfolio/thumb_pair_006_front.webp",
+          "full": "/portfolio/full_pair_006_front.webp",
+          "width": 2598,
+          "height": 3602,
+          "thumbWidth": 519,
+          "thumbHeight": 720,
+          "fullWidth": 1385,
+          "fullHeight": 1920,
+          "aspectRatio": 0.7213
+        },
+        "back": {
+          "thumb": "/portfolio/thumb_pair_006_back.webp",
+          "full": "/portfolio/full_pair_006_back.webp",
+          "width": 2598,
+          "height": 3602,
+          "thumbWidth": 519,
+          "thumbHeight": 720,
+          "fullWidth": 1385,
+          "fullHeight": 1920,
+          "aspectRatio": 0.7213
+        }
+      },
+      "notes": "",
+      "year": 2026
+    },
+    {
+      "id": "pair_007",
+      "title": "غلاف كتاب ومذكرة تعليمية (وش وضهر) #07",
+      "category": "book-covers",
+      "categoryLabelAr": "أغلفة كتب وملازم",
+      "subtype": "standard",
+      "featured": false,
+      "layoutType": "front_back_pair",
+      "isPrint": true,
+      "aspectRatio": 0.7213,
+      "width": 2598,
+      "height": 3602,
+      "orientation": "portrait",
+      "viewCount": 2,
+      "views": {
+        "main": {
+          "thumb": "/portfolio/thumb_pair_007_front.webp",
+          "full": "/portfolio/full_pair_007_front.webp",
+          "width": 2598,
+          "height": 3602,
+          "thumbWidth": 519,
+          "thumbHeight": 720,
+          "fullWidth": 1385,
+          "fullHeight": 1920,
+          "aspectRatio": 0.7213
+        },
+        "front": {
+          "thumb": "/portfolio/thumb_pair_007_front.webp",
+          "full": "/portfolio/full_pair_007_front.webp",
+          "width": 2598,
+          "height": 3602,
+          "thumbWidth": 519,
+          "thumbHeight": 720,
+          "fullWidth": 1385,
+          "fullHeight": 1920,
+          "aspectRatio": 0.7213
+        },
+        "back": {
+          "thumb": "/portfolio/thumb_pair_007_back.webp",
+          "full": "/portfolio/full_pair_007_back.webp",
+          "width": 2598,
+          "height": 3602,
+          "thumbWidth": 519,
+          "thumbHeight": 720,
+          "fullWidth": 1385,
+          "fullHeight": 1920,
+          "aspectRatio": 0.7213
+        }
+      },
+      "notes": "",
+      "year": 2026
+    },
+    {
+      "id": "item_0049",
+      "title": "تصميم إعلان وسوشيال ميديا #01",
+      "category": "social-media",
+      "categoryLabelAr": "إعلانات وسوشيال ميديا",
+      "subtype": "standard",
+      "featured": true,
+      "layoutType": "single",
+      "isPrint": false,
+      "aspectRatio": 1.0,
+      "width": 1080,
+      "height": 1080,
+      "orientation": "square",
+      "viewCount": 1,
+      "views": {
+        "main": {
+          "thumb": "/portfolio/thumb_item_0049.webp",
+          "full": "/portfolio/full_item_0049.webp",
+          "width": 1080,
+          "height": 1080,
+          "thumbWidth": 720,
+          "thumbHeight": 720,
+          "fullWidth": 1080,
+          "fullHeight": 1080,
+          "aspectRatio": 1.0
+        }
+      },
+      "notes": "",
+      "year": 2026
+    },
+    {
+      "id": "item_0182",
+      "title": "تصميم إعلان وسوشيال ميديا #02",
+      "category": "social-media",
+      "categoryLabelAr": "إعلانات وسوشيال ميديا",
+      "subtype": "standard",
+      "featured": true,
+      "layoutType": "single",
+      "isPrint": false,
+      "aspectRatio": 0.8,
+      "width": 1080,
+      "height": 1350,
+      "orientation": "portrait",
+      "viewCount": 1,
+      "views": {
+        "main": {
+          "thumb": "/portfolio/thumb_item_0182.webp",
+          "full": "/portfolio/full_item_0182.webp",
+          "width": 1080,
+          "height": 1350,
+          "thumbWidth": 576,
+          "thumbHeight": 720,
+          "fullWidth": 1080,
+          "fullHeight": 1350,
+          "aspectRatio": 0.8
+        }
+      },
+      "notes": "",
+      "year": 2026
+    },
+    {
+      "id": "item_0389",
+      "title": "تصميم إعلان وسوشيال ميديا #03",
+      "category": "social-media",
+      "categoryLabelAr": "إعلانات وسوشيال ميديا",
+      "subtype": "standard",
+      "featured": false,
+      "layoutType": "single",
+      "isPrint": false,
+      "aspectRatio": 0.8,
+      "width": 1080,
+      "height": 1350,
+      "orientation": "portrait",
+      "viewCount": 1,
+      "views": {
+        "main": {
+          "thumb": "/portfolio/thumb_item_0389.webp",
+          "full": "/portfolio/full_item_0389.webp",
+          "width": 1080,
+          "height": 1350,
+          "thumbWidth": 576,
+          "thumbHeight": 720,
+          "fullWidth": 1080,
+          "fullHeight": 1350,
+          "aspectRatio": 0.8
+        }
+      },
+      "notes": "",
+      "year": 2026
+    },
+    {
+      "id": "item_0437",
+      "title": "تصميم إعلان وسوشيال ميديا #04",
+      "category": "social-media",
+      "categoryLabelAr": "إعلانات وسوشيال ميديا",
+      "subtype": "standard",
+      "featured": false,
+      "layoutType": "single",
+      "isPrint": false,
+      "aspectRatio": 1.0,
+      "width": 1080,
+      "height": 1080,
+      "orientation": "square",
+      "viewCount": 1,
+      "views": {
+        "main": {
+          "thumb": "/portfolio/thumb_item_0437.webp",
+          "full": "/portfolio/full_item_0437.webp",
+          "width": 1080,
+          "height": 1080,
+          "thumbWidth": 720,
+          "thumbHeight": 720,
+          "fullWidth": 1080,
+          "fullHeight": 1080,
+          "aspectRatio": 1.0
+        }
+      },
+      "notes": "",
+      "year": 2026
+    },
+    {
+      "id": "item_0557",
+      "title": "تصميم إعلان وسوشيال ميديا #05",
+      "category": "social-media",
+      "categoryLabelAr": "إعلانات وسوشيال ميديا",
+      "subtype": "standard",
+      "featured": false,
+      "layoutType": "single",
+      "isPrint": false,
+      "aspectRatio": 0.8,
+      "width": 1080,
+      "height": 1350,
+      "orientation": "portrait",
+      "viewCount": 1,
+      "views": {
+        "main": {
+          "thumb": "/portfolio/thumb_item_0557.webp",
+          "full": "/portfolio/full_item_0557.webp",
+          "width": 1080,
+          "height": 1350,
+          "thumbWidth": 576,
+          "thumbHeight": 720,
+          "fullWidth": 1080,
+          "fullHeight": 1350,
+          "aspectRatio": 0.8
+        }
+      },
+      "notes": "",
+      "year": 2026
+    },
+    {
+      "id": "item_0620",
+      "title": "تصميم إعلان وسوشيال ميديا #06",
+      "category": "social-media",
+      "categoryLabelAr": "إعلانات وسوشيال ميديا",
+      "subtype": "standard",
+      "featured": false,
+      "layoutType": "single",
+      "isPrint": false,
+      "aspectRatio": 0.8,
+      "width": 1080,
+      "height": 1350,
+      "orientation": "portrait",
+      "viewCount": 1,
+      "views": {
+        "main": {
+          "thumb": "/portfolio/thumb_item_0620.webp",
+          "full": "/portfolio/full_item_0620.webp",
+          "width": 1080,
+          "height": 1350,
+          "thumbWidth": 576,
+          "thumbHeight": 720,
+          "fullWidth": 1080,
+          "fullHeight": 1350,
+          "aspectRatio": 0.8
+        }
+      },
+      "notes": "",
+      "year": 2026
+    },
+    {
+      "id": "item_0622",
+      "title": "تصميم إعلان وسوشيال ميديا #07",
+      "category": "social-media",
+      "categoryLabelAr": "إعلانات وسوشيال ميديا",
+      "subtype": "standard",
+      "featured": false,
+      "layoutType": "single",
+      "isPrint": false,
+      "aspectRatio": 0.8,
+      "width": 1080,
+      "height": 1350,
+      "orientation": "portrait",
+      "viewCount": 1,
+      "views": {
+        "main": {
+          "thumb": "/portfolio/thumb_item_0622.webp",
+          "full": "/portfolio/full_item_0622.webp",
+          "width": 1080,
+          "height": 1350,
+          "thumbWidth": 576,
+          "thumbHeight": 720,
+          "fullWidth": 1080,
+          "fullHeight": 1350,
+          "aspectRatio": 0.8
+        }
+      },
+      "notes": "",
+      "year": 2026
+    },
+    {
+      "id": "item_0641",
+      "title": "تصميم إعلان وسوشيال ميديا #08",
+      "category": "social-media",
+      "categoryLabelAr": "إعلانات وسوشيال ميديا",
+      "subtype": "standard",
+      "featured": false,
+      "layoutType": "single",
+      "isPrint": false,
+      "aspectRatio": 0.8,
+      "width": 1080,
+      "height": 1350,
+      "orientation": "portrait",
+      "viewCount": 1,
+      "views": {
+        "main": {
+          "thumb": "/portfolio/thumb_item_0641.webp",
+          "full": "/portfolio/full_item_0641.webp",
+          "width": 1080,
+          "height": 1350,
+          "thumbWidth": 576,
+          "thumbHeight": 720,
+          "fullWidth": 1080,
+          "fullHeight": 1350,
+          "aspectRatio": 0.8
+        }
+      },
+      "notes": "",
+      "year": 2026
+    },
+    {
+      "id": "item_1006",
+      "title": "تصميم إعلان وسوشيال ميديا #09",
+      "category": "social-media",
+      "categoryLabelAr": "إعلانات وسوشيال ميديا",
+      "subtype": "standard",
+      "featured": false,
+      "layoutType": "single",
+      "isPrint": false,
+      "aspectRatio": 0.8,
+      "width": 1080,
+      "height": 1350,
+      "orientation": "portrait",
+      "viewCount": 1,
+      "views": {
+        "main": {
+          "thumb": "/portfolio/thumb_item_1006.webp",
+          "full": "/portfolio/full_item_1006.webp",
+          "width": 1080,
+          "height": 1350,
+          "thumbWidth": 576,
+          "thumbHeight": 720,
+          "fullWidth": 1080,
+          "fullHeight": 1350,
+          "aspectRatio": 0.8
+        }
+      },
+      "notes": "",
+      "year": 2026
+    },
+    {
+      "id": "item_1013",
+      "title": "تصميم إعلان وسوشيال ميديا #10",
+      "category": "social-media",
+      "categoryLabelAr": "إعلانات وسوشيال ميديا",
+      "subtype": "standard",
+      "featured": false,
+      "layoutType": "single",
+      "isPrint": false,
+      "aspectRatio": 0.8,
+      "width": 1080,
+      "height": 1350,
+      "orientation": "portrait",
+      "viewCount": 1,
+      "views": {
+        "main": {
+          "thumb": "/portfolio/thumb_item_1013.webp",
+          "full": "/portfolio/full_item_1013.webp",
+          "width": 1080,
+          "height": 1350,
+          "thumbWidth": 576,
+          "thumbHeight": 720,
+          "fullWidth": 1080,
+          "fullHeight": 1350,
+          "aspectRatio": 0.8
+        }
+      },
+      "notes": "",
+      "year": 2026
+    },
+    {
+      "id": "item_1122",
+      "title": "تصميم إعلان وسوشيال ميديا #11",
+      "category": "social-media",
+      "categoryLabelAr": "إعلانات وسوشيال ميديا",
+      "subtype": "standard",
+      "featured": false,
+      "layoutType": "single",
+      "isPrint": false,
+      "aspectRatio": 0.8,
+      "width": 1080,
+      "height": 1350,
+      "orientation": "portrait",
+      "viewCount": 1,
+      "views": {
+        "main": {
+          "thumb": "/portfolio/thumb_item_1122.webp",
+          "full": "/portfolio/full_item_1122.webp",
+          "width": 1080,
+          "height": 1350,
+          "thumbWidth": 576,
+          "thumbHeight": 720,
+          "fullWidth": 1080,
+          "fullHeight": 1350,
+          "aspectRatio": 0.8
+        }
+      },
+      "notes": "",
+      "year": 2026
+    },
+    {
+      "id": "item_1128",
+      "title": "تصميم إعلان وسوشيال ميديا #12",
+      "category": "social-media",
+      "categoryLabelAr": "إعلانات وسوشيال ميديا",
+      "subtype": "standard",
+      "featured": false,
+      "layoutType": "single",
+      "isPrint": false,
+      "aspectRatio": 0.8,
+      "width": 1080,
+      "height": 1350,
+      "orientation": "portrait",
+      "viewCount": 1,
+      "views": {
+        "main": {
+          "thumb": "/portfolio/thumb_item_1128.webp",
+          "full": "/portfolio/full_item_1128.webp",
+          "width": 1080,
+          "height": 1350,
+          "thumbWidth": 576,
+          "thumbHeight": 720,
+          "fullWidth": 1080,
+          "fullHeight": 1350,
+          "aspectRatio": 0.8
+        }
+      },
+      "notes": "",
+      "year": 2026
+    },
+    {
+      "id": "item_0391",
+      "title": "صورة يوتيوب مصغّرة #01",
+      "category": "thumbnails",
+      "categoryLabelAr": "صور يوتيوب مصغّرة",
+      "subtype": "yt-thumbnail",
+      "featured": true,
+      "layoutType": "single",
+      "isPrint": false,
+      "aspectRatio": 1.7778,
+      "width": 1920,
+      "height": 1080,
+      "orientation": "landscape",
+      "viewCount": 1,
+      "views": {
+        "main": {
+          "thumb": "/portfolio/thumb_item_0391.webp",
+          "full": "/portfolio/full_item_0391.webp",
+          "width": 1920,
+          "height": 1080,
+          "thumbWidth": 720,
+          "thumbHeight": 405,
+          "fullWidth": 1920,
+          "fullHeight": 1080,
+          "aspectRatio": 1.7778
+        }
+      },
+      "notes": "",
+      "year": 2026
+    },
+    {
+      "id": "item_0621",
+      "title": "صورة يوتيوب مصغّرة #02",
+      "category": "thumbnails",
+      "categoryLabelAr": "صور يوتيوب مصغّرة",
+      "subtype": "yt-thumbnail",
+      "featured": false,
+      "layoutType": "single",
+      "isPrint": false,
+      "aspectRatio": 1.7778,
+      "width": 1920,
+      "height": 1080,
+      "orientation": "landscape",
+      "viewCount": 1,
+      "views": {
+        "main": {
+          "thumb": "/portfolio/thumb_item_0621.webp",
+          "full": "/portfolio/full_item_0621.webp",
+          "width": 1920,
+          "height": 1080,
+          "thumbWidth": 720,
+          "thumbHeight": 405,
+          "fullWidth": 1920,
+          "fullHeight": 1080,
+          "aspectRatio": 1.7778
+        }
+      },
+      "notes": "",
+      "year": 2026
+    },
+    {
+      "id": "item_0623",
+      "title": "صورة يوتيوب مصغّرة #03",
+      "category": "thumbnails",
+      "categoryLabelAr": "صور يوتيوب مصغّرة",
+      "subtype": "yt-thumbnail",
+      "featured": false,
+      "layoutType": "single",
+      "isPrint": false,
+      "aspectRatio": 1.7778,
+      "width": 1920,
+      "height": 1080,
+      "orientation": "landscape",
+      "viewCount": 1,
+      "views": {
+        "main": {
+          "thumb": "/portfolio/thumb_item_0623.webp",
+          "full": "/portfolio/full_item_0623.webp",
+          "width": 1920,
+          "height": 1080,
+          "thumbWidth": 720,
+          "thumbHeight": 405,
+          "fullWidth": 1920,
+          "fullHeight": 1080,
+          "aspectRatio": 1.7778
+        }
+      },
+      "notes": "",
+      "year": 2026
+    },
+    {
+      "id": "item_0649",
+      "title": "صورة يوتيوب مصغّرة #04",
+      "category": "thumbnails",
+      "categoryLabelAr": "صور يوتيوب مصغّرة",
+      "subtype": "yt-thumbnail",
+      "featured": false,
+      "layoutType": "single",
+      "isPrint": false,
+      "aspectRatio": 1.7778,
+      "width": 1920,
+      "height": 1080,
+      "orientation": "landscape",
+      "viewCount": 1,
+      "views": {
+        "main": {
+          "thumb": "/portfolio/thumb_item_0649.webp",
+          "full": "/portfolio/full_item_0649.webp",
+          "width": 1920,
+          "height": 1080,
+          "thumbWidth": 720,
+          "thumbHeight": 405,
+          "fullWidth": 1920,
+          "fullHeight": 1080,
+          "aspectRatio": 1.7778
+        }
+      },
+      "notes": "",
+      "year": 2026
+    },
+    {
+      "id": "item_1005",
+      "title": "صورة يوتيوب مصغّرة #05",
+      "category": "thumbnails",
+      "categoryLabelAr": "صور يوتيوب مصغّرة",
+      "subtype": "yt-thumbnail",
+      "featured": false,
+      "layoutType": "single",
+      "isPrint": false,
+      "aspectRatio": 1.7778,
+      "width": 1920,
+      "height": 1080,
+      "orientation": "landscape",
+      "viewCount": 1,
+      "views": {
+        "main": {
+          "thumb": "/portfolio/thumb_item_1005.webp",
+          "full": "/portfolio/full_item_1005.webp",
+          "width": 1920,
+          "height": 1080,
+          "thumbWidth": 720,
+          "thumbHeight": 405,
+          "fullWidth": 1920,
+          "fullHeight": 1080,
+          "aspectRatio": 1.7778
+        }
+      },
+      "notes": "",
+      "year": 2026
+    },
+    {
+      "id": "item_1012",
+      "title": "صورة يوتيوب مصغّرة #06",
+      "category": "thumbnails",
+      "categoryLabelAr": "صور يوتيوب مصغّرة",
+      "subtype": "yt-thumbnail",
+      "featured": false,
+      "layoutType": "single",
+      "isPrint": false,
+      "aspectRatio": 1.7778,
+      "width": 1920,
+      "height": 1080,
+      "orientation": "landscape",
+      "viewCount": 1,
+      "views": {
+        "main": {
+          "thumb": "/portfolio/thumb_item_1012.webp",
+          "full": "/portfolio/full_item_1012.webp",
+          "width": 1920,
+          "height": 1080,
+          "thumbWidth": 720,
+          "thumbHeight": 405,
+          "fullWidth": 1920,
+          "fullHeight": 1080,
+          "aspectRatio": 1.7778
+        }
+      },
+      "notes": "",
+      "year": 2026
+    },
+    {
+      "id": "item_0092",
+      "title": "تصميم كفر صفحة فيسبوك #01",
+      "category": "social-branding",
+      "categoryLabelAr": "كفرات وبروفايل فيسبوك",
+      "subtype": "fb-cover",
+      "featured": false,
+      "layoutType": "single",
+      "isPrint": false,
+      "aspectRatio": 2.2802,
+      "width": 3092,
+      "height": 1356,
+      "orientation": "landscape",
+      "viewCount": 1,
+      "views": {
+        "main": {
+          "thumb": "/portfolio/thumb_item_0092.webp",
+          "full": "/portfolio/full_item_0092.webp",
+          "width": 3092,
+          "height": 1356,
+          "thumbWidth": 720,
+          "thumbHeight": 316,
+          "fullWidth": 1920,
+          "fullHeight": 842,
+          "aspectRatio": 2.2802
+        }
+      },
+      "notes": "",
+      "year": 2026
+    },
+    {
+      "id": "item_0093",
+      "title": "تصميم بروفايل صفحة فيسبوك #01",
+      "category": "social-branding",
+      "categoryLabelAr": "كفرات وبروفايل فيسبوك",
+      "subtype": "fb-profile",
+      "featured": false,
+      "layoutType": "single",
+      "isPrint": false,
+      "aspectRatio": 1.0,
+      "width": 1080,
+      "height": 1080,
+      "orientation": "square",
+      "viewCount": 1,
+      "views": {
+        "main": {
+          "thumb": "/portfolio/thumb_item_0093.webp",
+          "full": "/portfolio/full_item_0093.webp",
+          "width": 1080,
+          "height": 1080,
+          "thumbWidth": 720,
+          "thumbHeight": 720,
+          "fullWidth": 1080,
+          "fullHeight": 1080,
+          "aspectRatio": 1.0
+        }
+      },
+      "notes": "",
+      "year": 2026
+    },
+    {
+      "id": "item_0344",
+      "title": "تصميم كفر صفحة فيسبوك #02",
+      "category": "social-branding",
+      "categoryLabelAr": "كفرات وبروفايل فيسبوك",
+      "subtype": "fb-cover",
+      "featured": false,
+      "layoutType": "single",
+      "isPrint": false,
+      "aspectRatio": 3.0,
+      "width": 3000,
+      "height": 1000,
+      "orientation": "landscape",
+      "viewCount": 1,
+      "views": {
+        "main": {
+          "thumb": "/portfolio/thumb_item_0344.webp",
+          "full": "/portfolio/full_item_0344.webp",
+          "width": 3000,
+          "height": 1000,
+          "thumbWidth": 720,
+          "thumbHeight": 240,
+          "fullWidth": 1920,
+          "fullHeight": 640,
+          "aspectRatio": 3.0
+        }
+      },
+      "notes": "",
+      "year": 2026
+    }
+  ]
+}

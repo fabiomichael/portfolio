@@ -1,0 +1,28 @@
+# Stage 1 & 1.5 offline curation / cleanup / visual reference folders (NEVER deploy)
+_review/
+_cleanup/
+_references/
+
+# Third-party local agent skills & QA verification artifacts (never commit or deploy)
+.agent/
+.agents/
+.qa-verify/
+_tmp_skills/
+
+# Node & Vite build artifacts
+node_modules/
+dist/
+dist-ssr/
+*.local
+.env*
+tsconfig.tsbuildinfo
+
+# Python artifacts
+__pycache__/
+*.py[cod]
+.venv/
+
+# OS junk
+Thumbs.db
+desktop.ini
+.DS_Store
