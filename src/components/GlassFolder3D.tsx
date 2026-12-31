@@ -12,7 +12,7 @@ import { ScrollTrigger } from 'gsap/ScrollTrigger';
 import { useGSAP } from '@gsap/react';
 import { ArrowDownLeft } from 'lucide-react';
 import type { CategoryKey, PortfolioProject } from '../types/portfolio';
-import { isFinePointer } from '../utils/pointer';
+import { isFinePointer, isMobileOrTouch } from '../utils/pointer';
 import { LiquidGlass } from './LiquidGlass';
 import { FlutedGlassBackdrop } from './FlutedGlassBackdrop';
 import { DisplayReveal, HandDrawnStroke, RollText } from './KineticType';
@@ -205,7 +205,7 @@ export function GlassFolder3D({
 
   useGSAP(
     () => {
-      if (prefersReduced || !sectionRef.current) return;
+      if (isMobileOrTouch() || prefersReduced || !sectionRef.current) return;
       ScrollTrigger.create({
         trigger: sectionRef.current,
         start: 'top 55%',
@@ -366,10 +366,10 @@ export function GlassFolder3D({
             >
               <div
                 aria-hidden="true"
-                className="pointer-events-none absolute left-[34%] top-[44%] h-[300px] w-[380px] -translate-x-1/2 -translate-y-1/2 rounded-full opacity-45 blur-[110px]"
+                className="pointer-events-none absolute left-[34%] top-[44%] h-[300px] w-[380px] -translate-x-1/2 -translate-y-1/2 rounded-full opacity-45 md:blur-[110px]"
                 style={{
                   background:
-                    'radial-gradient(ellipse, rgba(129,140,248,0.36) 0%, rgba(59,130,246,0.22) 48%, transparent 82%)',
+                    'radial-gradient(ellipse, rgba(129,140,248,0.36) 0%, rgba(59,130,246,0.20) 44%, transparent 74%)',
                 }}
               />
 
@@ -471,12 +471,12 @@ export function GlassFolder3D({
                       className="glass-folder-pocket-ambient relative h-full w-full"
                     >
                     <div
-                      className="relative h-full w-full overflow-hidden backdrop-blur-[12px] md:backdrop-blur-[24px] md:backdrop-saturate-[185%]"
+                      className="relative h-full w-full overflow-hidden md:backdrop-blur-[24px] md:backdrop-saturate-[185%]"
                       style={{
                         clipPath: 'url(#glass-folder-front-clip)',
                         WebkitClipPath: 'url(#glass-folder-front-clip)',
                         background:
-                          'linear-gradient(148deg, rgba(199,210,254,0.2) 0%, rgba(16,18,34,0.78) 34%, rgba(10,12,24,0.85) 68%, rgba(99,102,241,0.22) 100%)',
+                          'linear-gradient(148deg, rgba(199,210,254,0.22) 0%, rgba(16,18,34,0.88) 34%, rgba(10,12,24,0.92) 68%, rgba(99,102,241,0.24) 100%)',
                       }}
                     >
                       <div
@@ -491,7 +491,11 @@ export function GlassFolder3D({
                       />
                       <div
                         aria-hidden="true"
-                        className="absolute bottom-[6%] right-[5%] h-[130px] w-[120px] rounded-full bg-black/55 blur-[18px]"
+                        className="absolute bottom-[6%] right-[5%] h-[130px] w-[120px] rounded-full md:bg-black/55 md:blur-[18px]"
+                        style={{
+                          background:
+                            'radial-gradient(circle, rgba(0,0,0,0.48) 0%, rgba(0,0,0,0.18) 46%, transparent 72%)',
+                        }}
                       />
                       <div
                         ref={frontSheenRef}
@@ -570,14 +574,14 @@ export function GlassFolder3D({
               {/* LAYER 5: DIFFUSED GLOSSY STUDIO TABLE REFLECTION */}
               <div aria-hidden="true" className="pointer-events-none relative mt-1 h-24 w-[94%]">
                 <div
-                  className="absolute inset-x-0 -top-2 h-24 rounded-full blur-[28px]"
+                  className="absolute inset-x-0 -top-2 h-24 md:rounded-full md:blur-[28px]"
                   style={{
                     background:
-                      'radial-gradient(ellipse 68% 82% at 48% 16%, rgba(224,231,255,0.42) 0%, rgba(129,140,248,0.48) 28%, rgba(99,102,241,0.3) 54%, transparent 88%)',
+                      'radial-gradient(ellipse 56% 64% at 48% 22%, rgba(224,231,255,0.34) 0%, rgba(129,140,248,0.32) 30%, rgba(99,102,241,0.14) 54%, transparent 74%)',
                   }}
                 />
                 <div
-                  className="mx-auto mt-1 h-[5px] w-[78%] rounded-full blur-[3.5px]"
+                  className="mx-auto mt-1 hidden h-[5px] w-[78%] rounded-full md:block md:blur-[3.5px]"
                   style={{
                     background:
                       'linear-gradient(90deg, transparent 0%, rgba(255,255,255,0.68) 20%, rgba(199,210,254,0.88) 48%, rgba(129,140,248,0.65) 76%, transparent 100%)',

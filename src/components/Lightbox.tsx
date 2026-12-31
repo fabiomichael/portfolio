@@ -213,7 +213,7 @@ export function Lightbox({
             role="dialog"
             aria-modal="true"
             aria-label={categoryLabel}
-            className="fixed inset-0 z-[70] flex flex-col justify-between bg-[#04050B]/95 px-3 backdrop-blur-md sm:p-5 md:bg-[#04050B]/92 md:backdrop-blur-xl"
+            className="fixed inset-0 z-[70] flex flex-col justify-between bg-[#04050B]/96 px-3 sm:p-5 md:bg-[#04050B]/92 md:backdrop-blur-xl"
             style={{
               paddingTop: 'max(0.75rem, env(safe-area-inset-top, 0px))',
               paddingBottom: 'max(0.75rem, env(safe-area-inset-bottom, 0px))',

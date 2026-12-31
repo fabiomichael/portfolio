@@ -95,6 +95,7 @@ export const FOLDER_FRONT_BEVEL_SVG = (
       strokeWidth="2.4"
       strokeLinecap="round"
       filter="url(#subtleRimSpec)"
+      className="folder-rim-filter"
       opacity="0.88"
     />
     <path
@@ -104,6 +105,7 @@ export const FOLDER_FRONT_BEVEL_SVG = (
       strokeWidth="2.6"
       strokeLinecap="round"
       filter="url(#subtleRimSpec)"
+      className="folder-rim-filter"
     />
   </svg>
 );
@@ -111,7 +113,7 @@ export const FOLDER_FRONT_BEVEL_SVG = (
 export const FOLDER_CURSOR_ARROW_SVG = (
   <svg
     viewBox="0 0 130 148"
-    className="h-full w-full overflow-visible drop-shadow-[0_22px_24px_rgba(0,0,0,0.94)]"
+    className="h-full w-full overflow-visible md:drop-shadow-[0_22px_24px_rgba(0,0,0,0.94)]"
     aria-hidden="true"
   >
     <defs>

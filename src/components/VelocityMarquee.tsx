@@ -1,5 +1,6 @@
-import { useRef } from 'react';
+import { useEffect, useRef, useState } from 'react';
 import { m, useScroll, useTransform, useSpring, useReducedMotion } from 'framer-motion';
+import { isMobileOrTouch } from '../utils/pointer';
 
 interface MarqueeToken {
   text: string;
@@ -19,26 +20,8 @@ const TOKENS: MarqueeToken[] = [
 
 const REPEAT_GROUPS = ['a', 'b', 'c', 'd'];
 
-export function VelocityMarquee() {
-  const sectionRef = useRef<HTMLDivElement>(null);
-  const prefersReduced = useReducedMotion();
-
-  // 100% scroll-driven horizontal glide: stays completely still when idle,
-  // glides left when scrolling down and smoothly right when scrolling back up.
-  const { scrollYProgress } = useScroll({
-    target: sectionRef,
-    offset: ['start end', 'end start'],
-  });
-
-  const rawX = useTransform(scrollYProgress, [0, 1], [-120, -680]);
-  const smoothX = useSpring(rawX, {
-    stiffness: 120,
-    damping: 26,
-    mass: 0.4,
-    restDelta: 0.05,
-  });
-
-  const renderGroup = (groupKey: string) => (
+function renderGroup(groupKey: string) {
+  return (
     <div
       key={groupKey}
       className="flex shrink-0 items-center"
@@ -85,6 +68,26 @@ export function VelocityMarquee() {
       ))}
     </div>
   );
+}
+
+const STATIC_MARQUEE_CONTENT = REPEAT_GROUPS.map((key) => renderGroup(key));
+
+function DesktopVelocityMarquee() {
+  const sectionRef = useRef<HTMLDivElement>(null);
+  const prefersReduced = useReducedMotion();
+
+  const { scrollYProgress } = useScroll({
+    target: sectionRef,
+    offset: ['start end', 'end start'],
+  });
+
+  const rawX = useTransform(scrollYProgress, [0, 1], [-120, -680]);
+  const smoothX = useSpring(rawX, {
+    stiffness: 120,
+    damping: 26,
+    mass: 0.4,
+    restDelta: 0.05,
+  });
 
   return (
     <div
@@ -99,8 +102,53 @@ export function VelocityMarquee() {
         style={{ x: prefersReduced ? -120 : smoothX }}
         className="flex w-max items-center will-change-transform"
       >
-        {REPEAT_GROUPS.map((key) => renderGroup(key))}
+        {STATIC_MARQUEE_CONTENT}
       </m.div>
     </div>
   );
+}
+
+function MobileCssMarquee() {
+  const sectionRef = useRef<HTMLDivElement>(null);
+  const [paused, setPaused] = useState(true);
+
+  useEffect(() => {
+    const el = sectionRef.current;
+    if (!el) return;
+    let inView = false;
+    const sync = () => setPaused(!inView || document.hidden);
+    const observer = new IntersectionObserver(
+      (entries) => {
+        inView = entries[0]?.isIntersecting ?? false;
+        sync();
+      },
+      { threshold: 0.01 }
+    );
+    observer.observe(el);
+    document.addEventListener('visibilitychange', sync);
+    return () => {
+      observer.disconnect();
+      document.removeEventListener('visibilitychange', sync);
+    };
+  }, []);
+
+  return (
+    <div
+      ref={sectionRef}
+      data-velocity-marquee
+      data-marquee-paused={paused ? 'true' : 'false'}
+      dir="ltr"
+      aria-hidden="true"
+      className="relative z-10 overflow-x-clip border-y border-white/[0.08] bg-[#060914]/92"
+      style={{ paddingBlock: 'clamp(0.75rem, 1.2vw, 1.15rem)' }}
+    >
+      <div className="mobile-marquee-track flex w-max items-center">
+        {STATIC_MARQUEE_CONTENT}
+      </div>
+    </div>
+  );
+}
+
+export function VelocityMarquee() {
+  return isMobileOrTouch() ? <MobileCssMarquee /> : <DesktopVelocityMarquee />;
 }

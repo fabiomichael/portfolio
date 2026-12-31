@@ -3,7 +3,7 @@ import { m, useReducedMotion } from 'framer-motion';
 import gsap from 'gsap';
 import { ScrollTrigger } from 'gsap/ScrollTrigger';
 import { useGSAP } from '@gsap/react';
-import { prefersReducedMotion } from '../utils/pointer';
+import { isMobileOrTouch, prefersReducedMotion } from '../utils/pointer';
 
 gsap.registerPlugin(ScrollTrigger);
 
@@ -27,16 +27,21 @@ export function DisplayReveal({
   id,
 }: DisplayRevealProps) {
   const prefersReduced = useReducedMotion();
+  const isMobile = isMobileOrTouch();
   const MotionTag = m[as] as typeof m.div;
 
   return (
     <MotionTag
       id={id}
       dir={lang === 'ar' ? 'rtl' : 'ltr'}
-      initial={prefersReduced ? false : { opacity: 0.01, y: 22 }}
+      initial={prefersReduced ? false : { opacity: 0.01, y: isMobile ? 12 : 22 }}
       whileInView={prefersReduced ? undefined : { opacity: 1, y: 0 }}
-      viewport={{ once: true, amount: 0.1 }}
-      transition={{ duration: 0.62, delay, ease: [0.23, 1, 0.32, 1] }}
+      viewport={isMobile ? { once: true, amount: 0.05, margin: '60px 0px' } : { once: true, amount: 0.1 }}
+      transition={{
+        duration: isMobile ? 0.38 : 0.62,
+        delay: isMobile ? 0 : delay,
+        ease: [0.23, 1, 0.32, 1],
+      }}
       className={className}
       style={style}
     >
@@ -69,14 +74,13 @@ export function HandDrawnStroke({
       const svg = svgRef.current;
       if (!svg) return;
       const paths = svg.querySelectorAll<SVGPathElement>('path');
-      const reduced = prefersReducedMotion();
+      const reduced = prefersReducedMotion() || isMobileOrTouch();
 
       paths.forEach((p, idx) => {
-        const len = p.getTotalLength();
         if (reduced) {
-          gsap.set(p, { strokeDasharray: len, strokeDashoffset: 0 });
           return;
         }
+        const len = p.getTotalLength();
         gsap.set(p, { strokeDasharray: len, strokeDashoffset: len });
         const anim: gsap.TweenVars = {
           strokeDashoffset: 0,

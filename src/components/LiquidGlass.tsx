@@ -2,7 +2,12 @@ import type { ReactNode, MouseEvent } from 'react';
 import { useEffect, useRef } from 'react';
 import gsap from 'gsap';
 import { ScrollTrigger } from 'gsap/ScrollTrigger';
-import { isCoarsePointer, isFinePointer, prefersReducedMotion } from '../utils/pointer';
+import {
+  isCoarsePointer,
+  isFinePointer,
+  isMobileOrTouch,
+  prefersReducedMotion,
+} from '../utils/pointer';
 
 gsap.registerPlugin(ScrollTrigger);
 
@@ -56,17 +61,21 @@ const SVG_FILTER_DEFS = (
 
 /**
  * Mount ONCE at the app root.
- * Provides architectural studio canvas, scroll-parallaxed volumetric pools,
- * GPU-composited cursor ambient glow (on-demand rAF, paused when hidden/settled),
- * Apple Liquid Glass SVG refraction filter, and desktop film-grain overlay.
+ * Desktop: full architectural studio canvas, scroll-parallaxed volumetric pools,
+ * GPU-composited cursor ambient glow, SVG liquid-glass refraction & film-grain.
+ * Mobile (< 768px / coarse pointer): skips heavy SVG feTurbulence/feDisplacementMap
+ * filters and filter: blur(...) passes — renders identical soft radial gradients at ~0 GPU cost.
  */
 export function StudioAtmosphereFilters() {
+  const isMobile = isMobileOrTouch();
   const cursorGlowRef = useRef<HTMLDivElement>(null);
   const poolTopRef = useRef<HTMLDivElement>(null);
   const poolMidRef = useRef<HTMLDivElement>(null);
   const poolBotRef = useRef<HTMLDivElement>(null);
 
   useEffect(() => {
+    if (isMobile) return;
+
     const glowEl = cursorGlowRef.current;
     let rafId = 0;
     let resizeTimer = 0;
@@ -167,11 +176,11 @@ export function StudioAtmosphereFilters() {
       document.removeEventListener('visibilitychange', onVisibilityChange);
       ctx.revert();
     };
-  }, []);
+  }, [isMobile]);
 
   return (
     <>
-      {SVG_FILTER_DEFS}
+      {!isMobile && SVG_FILTER_DEFS}
 
       {/* Architectural Dark Studio Canvas Layer (strictly z-0 behind content) */}
       <div
@@ -195,27 +204,27 @@ export function StudioAtmosphereFilters() {
           }}
         />
 
-        {/* Volumetric Studio Light Pool 1: Deep Sapphire (Top-Left) */}
+        {/* Volumetric Studio Light Pool 1: Deep Sapphire (Top-Left — pure gradient on mobile, blur-[145px] on md+) */}
         <div
           ref={poolTopRef}
-          className="absolute -top-32 left-[-18%] h-[420px] w-[420px] rounded-full blur-[80px] md:-top-40 md:left-[-10%] md:h-[680px] md:w-[680px] md:blur-[145px]"
+          className="absolute -top-32 left-[-18%] h-[460px] w-[460px] rounded-full md:-top-40 md:left-[-10%] md:h-[680px] md:w-[680px] md:blur-[145px]"
           style={{
             background:
-              'radial-gradient(circle, rgba(29,78,216,0.16) 0%, rgba(14,165,233,0.06) 45%, transparent 74%)',
+              'radial-gradient(circle, rgba(29,78,216,0.16) 0%, rgba(14,165,233,0.05) 42%, transparent 72%)',
           }}
         />
 
-        {/* Volumetric Studio Light Pool 2: Periwinkle-Indigo (Center-Right) */}
+        {/* Volumetric Studio Light Pool 2: Periwinkle-Indigo (Center-Right — pure gradient on mobile, blur-[150px] on md+) */}
         <div
           ref={poolMidRef}
-          className="absolute top-[34%] right-[-22%] h-[400px] w-[400px] rounded-full blur-[80px] md:top-[32%] md:right-[-12%] md:h-[720px] md:w-[720px] md:blur-[150px]"
+          className="absolute top-[34%] right-[-22%] h-[440px] w-[440px] rounded-full md:top-[32%] md:right-[-12%] md:h-[720px] md:w-[720px] md:blur-[150px]"
           style={{
             background:
-              'radial-gradient(circle, rgba(79,70,229,0.14) 0%, rgba(129,140,248,0.06) 46%, transparent 76%)',
+              'radial-gradient(circle, rgba(79,70,229,0.14) 0%, rgba(129,140,248,0.05) 44%, transparent 72%)',
           }}
         />
 
-        {/* Volumetric Studio Light Pool 3: Faint Cyan + Indigo (Lower-Left) */}
+        {/* Volumetric Studio Light Pool 3: Faint Cyan + Indigo (Desktop only) */}
         <div
           ref={poolBotRef}
           className="hidden md:block md:absolute md:-bottom-36 md:left-[18%] md:h-[620px] md:w-[760px] md:rounded-full md:blur-[145px]"
@@ -226,24 +235,28 @@ export function StudioAtmosphereFilters() {
         />
 
         {/* GPU-Composited Dark-Cobalt Cursor Ambient Glow (Desktop Fine Pointer Only) */}
-        <div
-          ref={cursorGlowRef}
-          className="hidden md:block md:absolute md:left-0 md:top-0 will-change-transform"
-          style={{
-            width: GLOW_RADIUS * 2,
-            height: GLOW_RADIUS * 2,
-            background:
-              'radial-gradient(circle closest-side, rgba(59, 130, 246, 0.09) 0%, rgba(99, 102, 241, 0.04) 40%, transparent 72%)',
-          }}
-        />
+        {!isMobile && (
+          <div
+            ref={cursorGlowRef}
+            className="hidden md:block md:absolute md:left-0 md:top-0 will-change-transform"
+            style={{
+              width: GLOW_RADIUS * 2,
+              height: GLOW_RADIUS * 2,
+              background:
+                'radial-gradient(circle closest-side, rgba(59, 130, 246, 0.09) 0%, rgba(99, 102, 241, 0.04) 40%, transparent 72%)',
+            }}
+          />
+        )}
       </div>
 
-      {/* Whisper-subtle studio film-grain texture (desktop only — SVG feTurbulence hurts mobile FPS) */}
-      <div
-        aria-hidden="true"
-        className="pointer-events-none fixed inset-0 z-[60] hidden opacity-[0.03] md:block"
-        style={{ filter: 'url(#studio-film-grain)' }}
-      />
+      {/* Whisper-subtle studio film-grain texture (desktop only) */}
+      {!isMobile && (
+        <div
+          aria-hidden="true"
+          className="pointer-events-none fixed inset-0 z-[60] hidden opacity-[0.03] md:block"
+          style={{ filter: 'url(#studio-film-grain)' }}
+        />
+      )}
     </>
   );
 }
@@ -262,9 +275,10 @@ export function LiquidGlass({
   interactiveSheen = true,
 }: LiquidGlassProps) {
   const ref = useRef<HTMLDivElement>(null);
+  const mobile = isMobileOrTouch();
 
   const handleMouseMove = (e: MouseEvent<HTMLDivElement>) => {
-    if (!interactiveSheen || !ref.current || isCoarsePointer()) return;
+    if (mobile || !interactiveSheen || !ref.current || isCoarsePointer()) return;
     const rect = ref.current.getBoundingClientRect();
     ref.current.style.setProperty('--gx', `${e.clientX - rect.left}px`);
     ref.current.style.setProperty('--gy', `${e.clientY - rect.top}px`);
@@ -273,11 +287,11 @@ export function LiquidGlass({
   return (
     <div
       ref={ref}
-      onMouseMove={interactiveSheen ? handleMouseMove : undefined}
+      onMouseMove={!mobile && interactiveSheen ? handleMouseMove : undefined}
       className={`liquid-glass overflow-hidden ${className}`}
     >
-      {refract && <span aria-hidden="true" className="liquid-glass-refract" />}
-      {interactiveSheen && <span aria-hidden="true" className="liquid-glass-sheen" />}
+      {!mobile && refract && <span aria-hidden="true" className="liquid-glass-refract" />}
+      {!mobile && interactiveSheen && <span aria-hidden="true" className="liquid-glass-sheen" />}
       <div className="relative z-10">{children}</div>
     </div>
   );

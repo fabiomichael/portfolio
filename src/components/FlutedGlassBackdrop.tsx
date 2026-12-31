@@ -1,7 +1,7 @@
 import { useEffect, useRef } from 'react';
 import gsap from 'gsap';
 import { ScrollTrigger } from 'gsap/ScrollTrigger';
-import { isFinePointer, prefersReducedMotion } from '../utils/pointer';
+import { isFinePointer, isMobileOrTouch, prefersReducedMotion } from '../utils/pointer';
 
 gsap.registerPlugin(ScrollTrigger);
 
@@ -12,7 +12,7 @@ interface FlutedGlassBackdropProps {
   className?: string;
 }
 
-// Compact row of vertical dark smoked glass flutes (30px each — ZERO rainbow, ZERO raster images)
+// Compact row of vertical dark smoked glass flutes (Desktop only)
 const FLUTE_INDICES = Array.from({ length: 16 }, (_, i) => i);
 
 const VAULT_MASK_STYLE = {
@@ -39,6 +39,9 @@ const FLUTE_ITEM_STYLE = {
     'linear-gradient(90deg, rgba(255,255,255,0.035) 0%, rgba(15,23,42,0.22) 36%, rgba(15,23,42,0.22) 78%, rgba(2,6,23,0.38) 100%)',
 };
 
+const MOBILE_FLUTE_GRADIENT =
+  'repeating-linear-gradient(90deg, rgba(255,255,255,0.055) 0px, rgba(255,255,255,0.055) 1px, rgba(15,23,42,0.22) 11px, rgba(15,23,42,0.22) 23px, rgba(2,6,23,0.36) 30px)';
+
 const FLUTE_ROW = (
   <div className="relative flex h-full w-full flex-nowrap">
     {FLUTE_INDICES.map((i) => (
@@ -53,17 +56,20 @@ const FLUTE_ROW = (
 
 /**
  * Restrained Dark Smoked Architectural Fluted Glass
- * - Pauses rAF automatically when off-screen (IntersectionObserver), when tab is hidden,
- *   or once cursor interpolation settles (zero idle CPU burn).
+ * - Desktop: 16 blurred architectural flutes + smooth cursor/scroll sheen (paused off-screen & when hidden).
+ * - Mobile (< 768px / coarse pointer): zero JS loops/observers/ScrollTrigger; renders a single
+ *   ultra-lightweight CSS repeating-linear-gradient matching the dark smoked fluted look at ~0 GPU cost.
  */
 export function FlutedGlassBackdrop({
   variant = 'hero',
   className = '',
 }: FlutedGlassBackdropProps) {
+  const isMobile = isMobileOrTouch();
   const wrapRef = useRef<HTMLDivElement>(null);
   const sheenRef = useRef<HTMLDivElement>(null);
 
   useEffect(() => {
+    if (isMobile) return;
     const wrapEl = wrapRef.current;
     const sheenEl = sheenRef.current;
     if (!wrapEl || !sheenEl) return;
@@ -169,7 +175,7 @@ export function FlutedGlassBackdrop({
       document.removeEventListener('visibilitychange', onVisibilityChange);
       ctx.revert();
     };
-  }, []);
+  }, [isMobile]);
 
   const isHero = variant === 'hero';
   const isVault = variant === 'vault';
@@ -180,6 +186,26 @@ export function FlutedGlassBackdrop({
     : isVault
     ? { width: 'clamp(150px, 26vw, 380px)', height: 'clamp(160px, 24vw, 300px)' }
     : { width: 'clamp(150px, 32%, 380px)', height: 'clamp(150px, 22vw, 240px)' };
+
+  const sheenBg = isVault
+    ? 'radial-gradient(ellipse 68% 68% at 12% 10%, rgba(59, 130, 246, 0.20) 0%, rgba(37, 99, 235, 0.08) 44%, transparent 78%)'
+    : 'radial-gradient(ellipse 68% 68% at 90% 8%, rgba(59, 130, 246, 0.20) 0%, rgba(37, 99, 235, 0.08) 44%, transparent 78%)';
+
+  if (isMobile) {
+    return (
+      <div
+        aria-hidden="true"
+        dir="ltr"
+        className={`pointer-events-none absolute overflow-hidden ${containerClass} ${className}`}
+        style={{
+          opacity: isHero ? 0.85 : 0.22,
+          ...containerDimensions,
+          backgroundImage: `${MOBILE_FLUTE_GRADIENT}, ${sheenBg}`,
+          ...(isVault ? VAULT_MASK_STYLE : RIGHT_MASK_STYLE),
+        }}
+      />
+    );
+  }
 
   return (
     <div
@@ -197,11 +223,7 @@ export function FlutedGlassBackdrop({
       <div
         ref={sheenRef}
         className="absolute -inset-12 will-change-transform"
-        style={{
-          background: isVault
-            ? 'radial-gradient(ellipse 68% 68% at 12% 10%, rgba(59, 130, 246, 0.20) 0%, rgba(37, 99, 235, 0.08) 44%, transparent 78%)'
-            : 'radial-gradient(ellipse 68% 68% at 90% 8%, rgba(59, 130, 246, 0.20) 0%, rgba(37, 99, 235, 0.08) 44%, transparent 78%)',
-        }}
+        style={{ background: sheenBg }}
       />
 
       {/* LAYER 2 (FRONT): Dark Smoked Architectural Glass Flutes */}

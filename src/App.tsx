@@ -1,18 +1,28 @@
-import { Suspense, lazy, useCallback, useEffect, useRef, useState } from 'react';
+import {
+  Suspense,
+  lazy,
+  startTransition,
+  useCallback,
+  useEffect,
+  useRef,
+  useState,
+} from 'react';
 import { LazyMotion, MotionConfig, domAnimation } from 'framer-motion';
 import Lenis from 'lenis';
 import gsap from 'gsap';
 import { ScrollTrigger } from 'gsap/ScrollTrigger';
 import type { CategoryKey, PortfolioProject } from './types/portfolio';
-import { isCoarsePointer, prefersReducedMotion } from './utils/pointer';
+import { isMobileOrTouch, prefersReducedMotion } from './utils/pointer';
 import { StudioAtmosphereFilters } from './components/LiquidGlass';
 import { Header } from './components/Header';
 import { Hero } from './components/Hero';
 import { VelocityMarquee } from './components/VelocityMarquee';
 import type { GalleryFilterKey } from './components/Gallery';
 
+const importBelowFold = () => import('./components/BelowFoldSections');
+
 const BelowFoldSections = lazy(() =>
-  import('./components/BelowFoldSections').then((m) => ({
+  importBelowFold().then((m) => ({
     default: m.BelowFoldSections,
   }))
 );
@@ -52,7 +62,7 @@ export default function App() {
         duration: duration ?? (offset !== undefined ? 1.15 : 1.05),
       });
     } else {
-      el.scrollIntoView({ behavior: 'smooth' });
+      el.scrollIntoView({ behavior: 'smooth', block: 'start' });
     }
     return true;
   }, []);
@@ -80,13 +90,34 @@ export default function App() {
     [performScrollToSection]
   );
 
-  // Defer below-the-fold bundle until user scrolls near it or interacts with navigation
+  // Two-stage zero-freeze loading:
+  // 1) Silently prefetch the BelowFoldSections JS chunk during idle time (zero DOM/image cost on initial paint).
+  // 2) Mount interruptibly via startTransition on first user interaction (touch/wheel/scroll/key) so it is
+  //    already rendered before the user scrolls down — zero mid-scroll freeze AND minimal initial payload.
   useEffect(() => {
     if (shouldLoadBelowFold) return;
 
-    const wake = () => setShouldLoadBelowFold(true);
+    let idleId = 0;
+    let fallbackTimer = 0;
+
+    const prefetchOnly = () => {
+      void importBelowFold();
+    };
+
+    const wake = () => {
+      startTransition(() => setShouldLoadBelowFold(true));
+    };
+
+    const scheduleIdlePrefetch = () => {
+      if (typeof window.requestIdleCallback === 'function') {
+        idleId = window.requestIdleCallback(prefetchOnly, { timeout: 1500 });
+      } else {
+        fallbackTimer = window.setTimeout(prefetchOnly, 1000);
+      }
+    };
+
     const onScroll = () => {
-      if (window.scrollY > 20) wake();
+      if (window.scrollY > 5) wake();
     };
     const onHashChange = () => {
       const hash = window.location.hash.replace(/^#/, '');
@@ -106,10 +137,29 @@ export default function App() {
       observer.observe(belowFoldSentinelRef.current);
     }
 
+    if (document.readyState === 'complete') {
+      scheduleIdlePrefetch();
+    } else {
+      window.addEventListener('load', scheduleIdlePrefetch, { once: true });
+    }
+
+    window.addEventListener('touchstart', wake, { passive: true, once: true });
+    window.addEventListener('wheel', wake, { passive: true, once: true });
+    window.addEventListener('pointerdown', wake, { passive: true, once: true });
+    window.addEventListener('keydown', wake, { passive: true, once: true });
     window.addEventListener('scroll', onScroll, { passive: true });
     window.addEventListener('hashchange', onHashChange);
     return () => {
       observer.disconnect();
+      if (idleId && typeof window.cancelIdleCallback === 'function') {
+        window.cancelIdleCallback(idleId);
+      }
+      window.clearTimeout(fallbackTimer);
+      window.removeEventListener('load', scheduleIdlePrefetch);
+      window.removeEventListener('touchstart', wake);
+      window.removeEventListener('wheel', wake);
+      window.removeEventListener('pointerdown', wake);
+      window.removeEventListener('keydown', wake);
       window.removeEventListener('scroll', onScroll);
       window.removeEventListener('hashchange', onHashChange);
     };
@@ -117,19 +167,19 @@ export default function App() {
 
   useEffect(() => {
     let alive = true;
-    const isTouchOrMobile = isCoarsePointer() || window.innerWidth < 768;
+    const isTouchOrMobile = isMobileOrTouch();
+
+    // Keep native 60fps iOS/Android touch momentum scrolling on mobile & touch devices
+    if (prefersReducedMotion() || isTouchOrMobile) {
+      return () => {
+        alive = false;
+      };
+    }
 
     if (document.fonts?.ready) {
       document.fonts.ready.then(() => {
         if (alive) ScrollTrigger.refresh();
       });
-    }
-
-    // Keep native 60fps iOS/Android touch momentum scrolling on mobile & in-app browsers
-    if (prefersReducedMotion() || isTouchOrMobile) {
-      return () => {
-        alive = false;
-      };
     }
 
     const lenis = new Lenis({

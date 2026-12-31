@@ -3,6 +3,7 @@ import { LazyMotion, domMax } from 'framer-motion';
 import { ScrollTrigger } from 'gsap/ScrollTrigger';
 import projectsDataRaw from '../data/projects.json';
 import { assetUrl } from '../config/siteConfig';
+import { isMobileOrTouch } from '../utils/pointer';
 import type { CategoryKey, PortfolioProject, ProjectsDataset } from '../types/portfolio';
 import { GlassFolder3D } from './GlassFolder3D';
 import { FeaturedShowcase } from './FeaturedShowcase';
@@ -48,7 +49,10 @@ export function BelowFoldSections({
 }: BelowFoldSectionsProps) {
   useEffect(() => {
     const id = window.requestAnimationFrame(() => {
-      ScrollTrigger.refresh();
+      // Never trigger synchronous full-document ScrollTrigger.refresh() on mobile/touch
+      if (!isMobileOrTouch()) {
+        ScrollTrigger.refresh();
+      }
       onReady?.();
     });
     return () => window.cancelAnimationFrame(id);

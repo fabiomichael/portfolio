@@ -19,6 +19,11 @@ export function isCoarsePointer(): boolean {
   return coarsePointerMq?.matches ?? false;
 }
 
+export function isMobileOrTouch(): boolean {
+  if (typeof window === 'undefined') return false;
+  return isCoarsePointer() || window.innerWidth < 768;
+}
+
 export function prefersReducedMotion(): boolean {
   return reducedMotionMq?.matches ?? false;
 }

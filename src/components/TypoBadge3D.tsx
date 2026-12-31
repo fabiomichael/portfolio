@@ -46,7 +46,7 @@ export function TypoBadge3D({
     >
       {/* Outer Translucent Frosted Glass Housing */}
       <span
-        className="inline-flex rounded-[1.05em] p-[0.28em] backdrop-blur-md"
+        className="inline-flex rounded-[1.05em] p-[0.28em] md:backdrop-blur-md"
         style={{
           background:
             'linear-gradient(145deg, rgba(165, 180, 252, 0.32) 0%, rgba(99, 102, 241, 0.22) 55%, rgba(59, 130, 246, 0.24) 100%)',

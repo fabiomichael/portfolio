@@ -6,6 +6,7 @@ import { useGSAP } from '@gsap/react';
 import { Maximize2, RotateCw } from 'lucide-react';
 import type { CategoryKey, PortfolioProject } from '../types/portfolio';
 import { getCleanCategoryLabel } from '../config/siteConfig';
+import { isMobileOrTouch } from '../utils/pointer';
 import { LiquidGlass } from './LiquidGlass';
 import { GlareCard } from './GlareCard';
 import { DisplayReveal } from './KineticType';
@@ -38,6 +39,7 @@ export function Gallery({
   const [flippedIds, setFlippedIds] = useState<Record<string, boolean>>({});
   const gridRef = useRef<HTMLDivElement>(null);
   const prefersReduced = useReducedMotion();
+  const isMobile = isMobileOrTouch();
 
   const toggleFlip = (id: string) => {
     setFlippedIds((prev) => ({ ...prev, [id]: !prev[id] }));
@@ -83,7 +85,8 @@ export function Gallery({
 
   useGSAP(
     () => {
-      if (prefersReduced || !gridRef.current) return;
+      // On mobile/touch, skip GSAP clipPath + per-card ScrollTrigger (non-composited repaint killer)
+      if (isMobile || prefersReduced || !gridRef.current) return;
       const cards = gridRef.current.querySelectorAll<HTMLElement>('[data-gallery-card]');
       cards.forEach((card) => {
         gsap.fromTo(
@@ -103,7 +106,7 @@ export function Gallery({
         );
       });
     },
-    { scope: gridRef, dependencies: [activeFilter, prefersReduced] }
+    { scope: gridRef, dependencies: [activeFilter, isMobile, prefersReduced] }
   );
 
   const renderTile = (project: PortfolioProject, extraClass = '') => {
@@ -193,7 +196,7 @@ export function Gallery({
                 aria-label="اقلب الغلاف 3D"
                 className="press-tactile absolute bottom-1.5 left-1.5 z-20 flex h-[44px] w-[44px] items-center justify-center md:hidden"
               >
-                <span className="font-en-ui inline-flex h-[32px] w-[32px] items-center justify-center rounded-full border border-sky-300/45 bg-[#070A16]/85 text-sky-200 shadow-lg backdrop-blur-md">
+                <span className="font-en-ui inline-flex h-[32px] w-[32px] items-center justify-center rounded-full border border-sky-300/45 bg-[#070A16]/92 text-sky-200 shadow-lg">
                   <RotateCw className="h-3.5 w-3.5" aria-hidden="true" />
                 </span>
               </button>

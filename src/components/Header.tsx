@@ -12,7 +12,7 @@ import { Menu, X, ArrowUpLeft } from 'lucide-react';
 import { siteConfig, buildWhatsAppUrl } from '../config/siteConfig';
 import { MagneticButton } from './MagneticButton';
 import { RollText } from './KineticType';
-import { loadDomMax } from '../utils/pointer';
+import { isMobileOrTouch, loadDomMax } from '../utils/pointer';
 
 interface HeaderProps {
   onNavigateToSection?: (sectionId: string) => void;
@@ -42,8 +42,9 @@ export function Header({
   const [activeSection, setActiveSection] = useState<NavLinkItem['id'] | null>(null);
   const [mobileOpen, setMobileOpen] = useState(false);
   const prefersReduced = useReducedMotion();
+  const isMobile = isMobileOrTouch();
 
-  // Smooth GPU-composited page scroll progress (0 -> 1)
+  // Smooth GPU-composited page scroll progress (direct on mobile to avoid per-frame spring JS loop)
   const { scrollYProgress } = useScroll();
   const smoothProgress = useSpring(scrollYProgress, {
     stiffness: 180,
@@ -51,23 +52,33 @@ export function Header({
     restDelta: 0.001,
   });
 
-  // 1 & 2. Dynamic Scroll Morph + Active-Section Spy (rAF-throttled, works even with lazy sections!)
+  // 1 & 2. Dynamic Scroll Morph + Active-Section Spy (cached bounds, zero forced layout reads in scroll!)
   useEffect(() => {
     let rafId = 0;
+    let resizeTimer = 0;
+    let bounds: Array<{ id: NavLinkItem['id']; top: number; bottom: number }> = [];
+
+    const measureBounds = () => {
+      bounds = [];
+      for (const { id } of NAV_LINKS) {
+        const el = document.getElementById(id);
+        if (!el) continue;
+        const top = el.offsetTop;
+        bounds.push({ id, top, bottom: top + el.offsetHeight });
+      }
+    };
 
     const updateOnScroll = () => {
       rafId = 0;
       const y = window.scrollY;
       setCompact(y >= 50);
 
+      if (bounds.length === 0) measureBounds();
       const markerY = y + window.innerHeight * 0.36;
       let current: NavLinkItem['id'] | null = null;
-      for (const { id } of NAV_LINKS) {
-        const el = document.getElementById(id);
-        if (!el) continue;
-        const top = el.offsetTop;
-        if (markerY >= top && markerY < top + el.offsetHeight) {
-          current = id;
+      for (const b of bounds) {
+        if (markerY >= b.top && markerY < b.bottom) {
+          current = b.id;
           break;
         }
       }
@@ -78,13 +89,25 @@ export function Header({
       if (!rafId) rafId = requestAnimationFrame(updateOnScroll);
     };
 
+    const onResize = () => {
+      window.clearTimeout(resizeTimer);
+      resizeTimer = window.setTimeout(() => {
+        measureBounds();
+        updateOnScroll();
+      }, 180);
+    };
+
+    measureBounds();
     updateOnScroll();
     window.addEventListener('scroll', onScroll, { passive: true });
+    window.addEventListener('resize', onResize, { passive: true });
     return () => {
       if (rafId) cancelAnimationFrame(rafId);
+      window.clearTimeout(resizeTimer);
       window.removeEventListener('scroll', onScroll);
+      window.removeEventListener('resize', onResize);
     };
-  }, []);
+  }, [enableLayoutMotion]);
 
   return (
     <LazyMotion features={enableLayoutMotion || activeSection ? loadDomMax : domAnimation}>
@@ -101,12 +124,12 @@ export function Header({
         }`}
         style={{ transitionTimingFunction: 'cubic-bezier(0.23, 1, 0.32, 1)' }}
       >
-        {/* Dynamic Apple Liquid-Glass Floating Pill Container */}
+        {/* Dynamic Apple Liquid-Glass Floating Pill Container (lightweight semi-opaque glass on mobile, full blur-2xl on lg+) */}
         <div
           className={`relative overflow-hidden rounded-full border transition-all duration-400 ${
             compact
-              ? 'border-white/[0.12] bg-[#070B16]/82 backdrop-blur-md lg:bg-[#070B16]/72 lg:backdrop-blur-2xl lg:saturate-150 shadow-[inset_0_1px_0_rgba(255,255,255,0.14),0_16px_40px_rgba(0,0,0,0.55)]'
-              : 'border-white/[0.09] bg-[#060913]/65 backdrop-blur-md lg:bg-[#060913]/38 shadow-[inset_0_1px_0_rgba(255,255,255,0.08),0_10px_28px_rgba(0,0,0,0.28)]'
+              ? 'border-white/[0.12] bg-[#070B16]/94 lg:bg-[#070B16]/72 lg:backdrop-blur-2xl lg:saturate-150 shadow-[inset_0_1px_0_rgba(255,255,255,0.14),0_14px_32px_rgba(0,0,0,0.55)]'
+              : 'border-white/[0.09] bg-[#060913]/88 lg:bg-[#060913]/38 lg:backdrop-blur-md shadow-[inset_0_1px_0_rgba(255,255,255,0.08),0_10px_28px_rgba(0,0,0,0.28)]'
           }`}
           style={{ transitionTimingFunction: 'cubic-bezier(0.23, 1, 0.32, 1)' }}
         >
@@ -240,7 +263,7 @@ export function Header({
                 onClick={() => setMobileOpen((v) => !v)}
                 aria-label={mobileOpen ? 'إغلاق القائمة' : 'فتح القائمة'}
                 aria-expanded={mobileOpen}
-                className="press-tactile inline-flex h-[44px] w-[44px] shrink-0 items-center justify-center rounded-full border border-white/14 bg-white/[0.07] text-white backdrop-blur-md transition-colors hover:bg-white/[0.12] lg:hidden"
+                className="press-tactile inline-flex h-[44px] w-[44px] shrink-0 items-center justify-center rounded-full border border-white/14 bg-white/[0.08] text-white transition-colors hover:bg-white/[0.12] lg:hidden"
               >
                 {mobileOpen ? <X className="h-5 w-5" /> : <Menu className="h-5 w-5" />}
               </button>
@@ -258,7 +281,7 @@ export function Header({
             <m.div
               className="h-full w-full origin-left rounded-full shadow-[0_0_8px_rgba(59,130,246,0.75)]"
               style={{
-                scaleX: prefersReduced ? scrollYProgress : smoothProgress,
+                scaleX: prefersReduced || isMobile ? scrollYProgress : smoothProgress,
                 background: 'linear-gradient(90deg, transparent, #3B82F6, #93C5FD)',
               }}
             />
@@ -275,7 +298,7 @@ export function Header({
               transition={{ duration: 0.2, ease: [0.23, 1, 0.32, 1] }}
               className="mt-2 lg:hidden"
             >
-              <div className="rounded-3xl border border-white/[0.12] bg-[#070B16]/92 p-2.5 shadow-[inset_0_1px_0_rgba(255,255,255,0.14),0_20px_48px_rgba(0,0,0,0.65)] backdrop-blur-xl">
+              <div className="rounded-3xl border border-white/[0.12] bg-[#070B16]/96 p-2.5 shadow-[inset_0_1px_0_rgba(255,255,255,0.14),0_20px_48px_rgba(0,0,0,0.65)]">
                 <ul className="flex flex-col gap-1">
                   {NAV_LINKS.map((link) => {
                     const isActive = activeSection === link.id;

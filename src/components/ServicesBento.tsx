@@ -10,7 +10,7 @@ import { GlareCard } from './GlareCard';
 import { PhoneMockup3D } from './PhoneMockup3D';
 import { TypoBadge3D } from './TypoBadge3D';
 import { DisplayReveal } from './KineticType';
-import { isFinePointer, prefersReducedMotion } from '../utils/pointer';
+import { isFinePointer, isMobileOrTouch, prefersReducedMotion } from '../utils/pointer';
 
 gsap.registerPlugin(ScrollTrigger);
 
@@ -101,10 +101,12 @@ export function ServicesBento({ projects, onSelectProject }: ServicesBentoProps)
   const [activeService, setActiveService] = useState<CategoryKey>('social-media');
   const workflowRef = useRef<HTMLDivElement>(null);
   const trackFillRef = useRef<HTMLDivElement>(null);
+  const isMobile = isMobileOrTouch();
 
   useGSAP(
     () => {
-      if (!workflowRef.current || !trackFillRef.current) return;
+      // Progress track is hidden below lg (1024px) — never attach a scrub ScrollTrigger on mobile/tablet
+      if (!workflowRef.current || !trackFillRef.current || window.innerWidth < 1024) return;
       if (prefersReducedMotion()) {
         gsap.set(trackFillRef.current, { scaleX: 1 });
         return;
@@ -186,12 +188,16 @@ export function ServicesBento({ projects, onSelectProject }: ServicesBentoProps)
               return (
                 <m.div
                   key={service.id}
-                  initial={{ opacity: 0.01, y: 20 }}
+                  initial={{ opacity: 0.01, y: isMobile ? 12 : 20 }}
                   whileInView={{ opacity: 1, y: 0 }}
-                  viewport={{ once: true, amount: 0.15 }}
+                  viewport={
+                    isMobile
+                      ? { once: true, amount: 0.05, margin: '80px 0px' }
+                      : { once: true, amount: 0.15 }
+                  }
                   transition={{
-                    duration: 0.5,
-                    delay: idx * 0.06,
+                    duration: isMobile ? 0.36 : 0.5,
+                    delay: isMobile ? 0 : idx * 0.06,
                     ease: [0.23, 1, 0.32, 1],
                   }}
                   onMouseEnter={() => {
@@ -273,7 +279,7 @@ export function ServicesBento({ projects, onSelectProject }: ServicesBentoProps)
           <div className="relative border-0 bg-transparent pt-4 shadow-none lg:col-span-6 lg:pt-0">
             <div
               aria-hidden="true"
-              className="pointer-events-none absolute left-1/2 top-1/3 z-0 h-[260px] w-[280px] -translate-x-1/2 -translate-y-1/2 rounded-full blur-[90px] lg:h-[340px] lg:w-[380px]"
+              className="pointer-events-none absolute left-1/2 top-1/3 z-0 h-[260px] w-[280px] -translate-x-1/2 -translate-y-1/2 rounded-full md:blur-[90px] lg:h-[340px] lg:w-[380px]"
               style={{
                 background:
                   'radial-gradient(circle, rgba(37, 99, 235, 0.14) 0%, transparent 74%)',

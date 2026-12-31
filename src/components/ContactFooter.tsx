@@ -13,7 +13,7 @@ import {
   MessageCircle,
 } from 'lucide-react';
 import { siteConfig, buildWhatsAppUrl } from '../config/siteConfig';
-import { isFinePointer } from '../utils/pointer';
+import { isFinePointer, isMobileOrTouch } from '../utils/pointer';
 import { MagneticButton } from './MagneticButton';
 import { LiquidGlass } from './LiquidGlass';
 import { FlutedGlassBackdrop } from './FlutedGlassBackdrop';
@@ -105,6 +105,7 @@ export function ContactFooter({
   const wordmarkRiseRef = useRef<HTMLDivElement>(null);
   const wordmarkGlowRef = useRef<HTMLSpanElement>(null);
   const prefersReduced = useReducedMotion();
+  const isMobile = isMobileOrTouch();
 
   useEffect(() => () => window.clearTimeout(copyTimerRef.current), []);
 
@@ -133,7 +134,7 @@ export function ContactFooter({
   };
 
   useGSAP(() => {
-    if (prefersReduced || !wordmarkWrapRef.current || !wordmarkRiseRef.current) return;
+    if (isMobile || prefersReduced || !wordmarkWrapRef.current || !wordmarkRiseRef.current) return;
     gsap.fromTo(
       wordmarkRiseRef.current,
       { yPercent: 45, opacity: 0.3 },
@@ -149,7 +150,7 @@ export function ContactFooter({
         },
       }
     );
-  }, [prefersReduced]);
+  }, [isMobile, prefersReduced]);
 
   const handleCopyPhone = async () => {
     try {
@@ -176,10 +177,10 @@ export function ContactFooter({
       >
         <div className="studio-container">
           <m.div
-            initial={prefersReduced ? false : { opacity: 0, y: 16 }}
+            initial={prefersReduced ? false : { opacity: 0, y: isMobile ? 12 : 16 }}
             whileInView={{ opacity: 1, y: 0 }}
-            viewport={{ once: true, amount: 0.15 }}
-            transition={{ duration: 0.6, ease: [0.23, 1, 0.32, 1] }}
+            viewport={isMobile ? { once: true, amount: 0.05, margin: '80px 0px' } : { once: true, amount: 0.15 }}
+            transition={{ duration: isMobile ? 0.38 : 0.6, ease: [0.23, 1, 0.32, 1] }}
             ref={ctaCardRef}
             onMouseMove={handleCtaMouseMove}
             className="relative overflow-hidden rounded-[28px] p-[1.5px] shadow-[0_40px_100px_-24px_rgba(0,0,0,0.92)] sm:rounded-[36px]"
@@ -205,10 +206,10 @@ export function ContactFooter({
 
               <div
                 aria-hidden="true"
-                className="pointer-events-none absolute inset-x-[-10%] -bottom-28 h-[280px] rounded-full blur-[95px]"
+                className="pointer-events-none absolute inset-x-[-10%] -bottom-28 h-[280px] rounded-full md:blur-[95px]"
                 style={{
                   background:
-                    'radial-gradient(ellipse 70% 90% at 50% 100%, rgba(129,140,248,0.38) 0%, rgba(37,99,235,0.44) 44%, transparent 88%)',
+                    'radial-gradient(ellipse 70% 90% at 50% 100%, rgba(129,140,248,0.34) 0%, rgba(37,99,235,0.38) 44%, transparent 82%)',
                 }}
               />
 
@@ -224,7 +225,7 @@ export function ContactFooter({
               </div>
 
               <div className="relative z-20 mx-auto max-w-3xl">
-                <div className="mb-5 inline-flex max-w-full flex-wrap items-center justify-center gap-x-2 gap-y-1 rounded-full border border-emerald-400/28 bg-emerald-950/35 px-3.5 py-1.5 backdrop-blur-md sm:mb-6 sm:gap-2.5 sm:px-4">
+                <div className="mb-5 inline-flex max-w-full flex-wrap items-center justify-center gap-x-2 gap-y-1 rounded-full border border-emerald-400/28 bg-emerald-950/60 px-3.5 py-1.5 md:bg-emerald-950/35 md:backdrop-blur-md sm:mb-6 sm:gap-2.5 sm:px-4">
                   <span className="relative flex h-2.5 w-2.5 shrink-0">
                     <span className="absolute inline-flex h-full w-full animate-ping rounded-full bg-emerald-400 opacity-75" />
                     <span className="relative inline-flex h-2.5 w-2.5 rounded-full bg-emerald-400 shadow-[0_0_10px_#34D399]" />
@@ -241,7 +242,7 @@ export function ContactFooter({
                 <div dir="ltr" className="mb-2 flex justify-center">
                   <span className="relative inline-block pb-2">
                     <span
-                      className="font-en-script inline-block -rotate-2 bg-gradient-to-r from-[#22D3EE] via-[#818CF8] to-[#A78BFA] bg-clip-text font-bold text-transparent drop-shadow-[0_0_24px_rgba(129,140,248,0.4)]"
+                      className="font-en-script inline-block -rotate-2 bg-gradient-to-r from-[#22D3EE] via-[#818CF8] to-[#A78BFA] bg-clip-text font-bold text-transparent md:drop-shadow-[0_0_24px_rgba(129,140,248,0.4)]"
                       style={{ fontSize: 'clamp(1.65rem, 4.5vw, 2.85rem)', lineHeight: 1.15 }}
                     >
                       Let&apos;s Create
@@ -311,7 +312,7 @@ export function ContactFooter({
                   <div className="relative w-full max-w-[340px] sm:inline-block sm:w-auto sm:max-w-none">
                     <div
                       aria-hidden="true"
-                      className="pointer-events-none absolute -inset-2 rounded-full bg-gradient-to-l from-[#2563EB]/50 via-[#818CF8]/45 to-[#0EA5E9]/45 opacity-60 blur-xl"
+                      className="pointer-events-none absolute -inset-2 hidden rounded-full bg-gradient-to-l from-[#2563EB]/50 via-[#818CF8]/45 to-[#0EA5E9]/45 opacity-60 blur-xl md:block"
                     />
                     <LiquidGlass className="relative w-full rounded-full p-1.5 sm:w-auto">
                       <MagneticButton
@@ -341,7 +342,7 @@ export function ContactFooter({
         </div>
       </section>
 
-      <footer className="relative z-10 overflow-hidden bg-[#04050B]/95 backdrop-blur-md">
+      <footer className="relative z-10 overflow-hidden bg-[#04050B]/98 md:bg-[#04050B]/95 md:backdrop-blur-md">
         <div
           aria-hidden="true"
           className="h-[1px] w-full"
@@ -352,10 +353,10 @@ export function ContactFooter({
         />
 
         <m.div
-          initial={prefersReduced ? false : { opacity: 0, y: 16 }}
+          initial={prefersReduced ? false : { opacity: 0, y: isMobile ? 12 : 16 }}
           whileInView={{ opacity: 1, y: 0 }}
-          viewport={{ once: true, amount: 0.15 }}
-          transition={{ duration: 0.6, ease: [0.23, 1, 0.32, 1] }}
+          viewport={isMobile ? { once: true, amount: 0.05, margin: '80px 0px' } : { once: true, amount: 0.15 }}
+          transition={{ duration: isMobile ? 0.38 : 0.6, ease: [0.23, 1, 0.32, 1] }}
           className="studio-container grid grid-cols-1 gap-10 py-12 md:grid-cols-12"
         >
           {/* Col 1: Brand Lockup */}

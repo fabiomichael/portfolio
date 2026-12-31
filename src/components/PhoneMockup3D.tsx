@@ -165,10 +165,10 @@ export function PhoneMockup3D({
 
   return (
     <div dir="ltr" className="relative flex w-full flex-col items-center">
-      {/* Ambient Studio Backlight Halo */}
+      {/* Ambient Studio Backlight Halo (pure soft radial gradient on mobile, blur-[130px] on md+) */}
       <div
         aria-hidden="true"
-        className="pointer-events-none absolute left-1/2 top-4 z-0 h-[440px] w-[108%] max-w-[720px] -translate-x-1/2 rounded-full opacity-55 blur-[130px]"
+        className="pointer-events-none absolute left-1/2 top-4 z-0 h-[440px] w-[108%] max-w-[720px] -translate-x-1/2 rounded-full opacity-55 md:blur-[130px]"
         style={{
           background:
             'radial-gradient(ellipse at 50% 45%, rgba(99,102,241,0.36) 0%, rgba(37,99,235,0.28) 42%, rgba(14,165,233,0.12) 68%, transparent 88%)',
@@ -516,7 +516,7 @@ export function PhoneMockup3D({
                               setSocialIdx((i) => (i - 1 + socialList.length) % socialList.length);
                             }}
                             aria-label="التصميم السابق"
-                            className="absolute left-2 top-1/2 flex h-[44px] w-[44px] -translate-y-1/2 items-center justify-center rounded-full border border-white/18 bg-black/65 text-white opacity-90 backdrop-blur-md transition-opacity duration-200 hover:bg-black/85 md:left-3 md:h-9 md:w-9 md:opacity-0 md:group-hover:opacity-100"
+                            className="absolute left-2 top-1/2 flex h-[44px] w-[44px] -translate-y-1/2 items-center justify-center rounded-full border border-white/18 bg-black/75 text-white opacity-90 transition-opacity duration-200 hover:bg-black/85 md:left-3 md:h-9 md:w-9 md:bg-black/65 md:backdrop-blur-md md:opacity-0 md:group-hover:opacity-100"
                           >
                             <ChevronLeft className="h-5 w-5" />
                           </button>
@@ -527,7 +527,7 @@ export function PhoneMockup3D({
                               setSocialIdx((i) => (i + 1) % socialList.length);
                             }}
                             aria-label="التصميم التالي"
-                            className="absolute right-2 top-1/2 flex h-[44px] w-[44px] -translate-y-1/2 items-center justify-center rounded-full border border-white/18 bg-black/65 text-white opacity-90 backdrop-blur-md transition-opacity duration-200 hover:bg-black/85 md:right-3 md:h-9 md:w-9 md:opacity-0 md:group-hover:opacity-100"
+                            className="absolute right-2 top-1/2 flex h-[44px] w-[44px] -translate-y-1/2 items-center justify-center rounded-full border border-white/18 bg-black/75 text-white opacity-90 transition-opacity duration-200 hover:bg-black/85 md:right-3 md:h-9 md:w-9 md:bg-black/65 md:backdrop-blur-md md:opacity-0 md:group-hover:opacity-100"
                           >
                             <ChevronRight className="h-5 w-5" />
                           </button>
@@ -656,7 +656,7 @@ export function PhoneMockup3D({
                         className="flex h-full flex-col bg-gradient-to-b from-[#090D1C] via-[#060914] to-[#04050A] px-5 pt-3 sm:px-7 sm:pt-4"
                       >
                         <div className="mb-3 flex items-center justify-between gap-1">
-                          <span className="font-en-ui whitespace-nowrap rounded-full border border-indigo-300/30 bg-white/[0.07] px-2 py-1 text-[9.5px] font-bold tracking-wider text-indigo-100 backdrop-blur-md lg:px-2.5 lg:text-[10.5px]">
+                          <span className="font-en-ui whitespace-nowrap rounded-full border border-indigo-300/30 bg-white/[0.09] px-2 py-1 text-[9.5px] font-bold tracking-wider text-indigo-100 md:bg-white/[0.07] md:backdrop-blur-md lg:px-2.5 lg:text-[10.5px]">
                             CMYK • 300
                           </span>
 

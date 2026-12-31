@@ -17,7 +17,7 @@ import { MagneticButton } from './MagneticButton';
 import { FlutedGlassBackdrop } from './FlutedGlassBackdrop';
 import { TypoBadge3D } from './TypoBadge3D';
 import { HandDrawnStroke, RollText } from './KineticType';
-import { isFinePointer } from '../utils/pointer';
+import { isFinePointer, isMobileOrTouch } from '../utils/pointer';
 
 gsap.registerPlugin(ScrollTrigger);
 
@@ -43,15 +43,17 @@ export function Hero({ onSelectDiscipline, onNavigateToSection }: HeroProps) {
   const watermarkRef = useRef<HTMLDivElement>(null);
   const sheenRef = useRef<HTMLSpanElement>(null);
   const prefersReduced = useReducedMotion();
+  const isMobile = isMobileOrTouch();
+  const heroEase = [0.23, 1, 0.32, 1] as const;
 
-  // Gentle cursor parallax for the floating Ps keycap in upper-left outer void
+  // Gentle cursor parallax for the floating Ps keycap in upper-left outer void (Desktop only)
   const ptrX = useMotionValue(0);
   const ptrY = useMotionValue(0);
   const psX = useSpring(useTransform(ptrX, [-1, 1], [-12, 12]), { stiffness: 120, damping: 22 });
   const psY = useSpring(useTransform(ptrY, [-1, 1], [-10, 10]), { stiffness: 120, damping: 22 });
 
   const handleMouseMove = (e: MouseEvent<HTMLElement>) => {
-    if (prefersReduced || !heroRef.current || !isFinePointer()) return;
+    if (isMobile || prefersReduced || !heroRef.current || !isFinePointer()) return;
     const rect = heroRef.current.getBoundingClientRect();
     const normX = (e.clientX - rect.left) / rect.width;
     ptrX.set(normX * 2 - 1);
@@ -65,7 +67,7 @@ export function Hero({ onSelectDiscipline, onNavigateToSection }: HeroProps) {
 
   useGSAP(
     () => {
-      if (prefersReduced || !heroRef.current || !watermarkRef.current) return;
+      if (isMobile || prefersReduced || !heroRef.current || !watermarkRef.current) return;
       gsap.to(watermarkRef.current, {
         x: -70,
         ease: 'none',
@@ -77,7 +79,7 @@ export function Hero({ onSelectDiscipline, onNavigateToSection }: HeroProps) {
         },
       });
     },
-    { scope: heroRef, dependencies: [prefersReduced] }
+    { scope: heroRef, dependencies: [isMobile, prefersReduced] }
   );
 
   return (
@@ -114,16 +116,16 @@ export function Hero({ onSelectDiscipline, onNavigateToSection }: HeroProps) {
           ===================================================================== */}
       <FlutedGlassBackdrop variant="hero" />
 
-      {/* Soft Wide Cobalt-Indigo Studio Bridge Glow (subtle so portrait #04050A linear fades dissolve invisibly) */}
+      {/* Soft Wide Cobalt-Indigo Studio Bridge Glow (pure soft gradient on mobile, blur-[150px] on md+) */}
       <div
         aria-hidden="true"
         className="pointer-events-none absolute inset-0 z-0 overflow-hidden"
       >
         <div
-          className="absolute left-[28%] top-[48%] h-[640px] w-[740px] -translate-x-1/2 -translate-y-1/2 rounded-full opacity-20 blur-[150px]"
+          className="absolute left-[28%] top-[48%] h-[640px] w-[740px] -translate-x-1/2 -translate-y-1/2 rounded-full opacity-20 md:blur-[150px]"
           style={{
             background:
-              'radial-gradient(circle, rgba(37,99,235,0.22) 0%, rgba(79,70,229,0.12) 46%, transparent 78%)',
+              'radial-gradient(circle, rgba(37,99,235,0.22) 0%, rgba(79,70,229,0.10) 44%, transparent 74%)',
           }}
         />
       </div>
@@ -190,19 +192,18 @@ export function Hero({ onSelectDiscipline, onNavigateToSection }: HeroProps) {
               Pure CSS 4-sided #04050A edge-fade overlays + soft radial darkroom surround (ZERO mask-composite!)
               ================================================================= */}
           <m.div
-            initial={prefersReduced ? false : { opacity: 0.01, scale: 0.97 }}
+            initial={prefersReduced ? false : { opacity: 0.01, scale: isMobile ? 0.99 : 0.97 }}
             animate={{ opacity: 1, scale: 1 }}
-            transition={{ duration: 0.7, ease: [0.23, 1, 0.32, 1] }}
+            transition={{ duration: isMobile ? 0.38 : 0.7, ease: heroEase }}
             className="hero-portrait-stage pointer-events-none relative order-1 flex shrink-0 select-none items-center justify-center lg:order-2 lg:col-span-6 lg:justify-self-center"
           >
-            {/* ONE Restrained Cobalt Ambient Rim Halo Behind Portrait */}
+            {/* ONE Restrained Cobalt Ambient Rim Halo Behind Portrait (pure radial gradient on mobile, blur(80px) on md+) */}
             <div
               aria-hidden="true"
-              className="pointer-events-none absolute inset-[8%] -z-10 rounded-full"
+              className="pointer-events-none absolute inset-[8%] -z-10 rounded-full md:blur-[80px]"
               style={{
                 background:
-                  'radial-gradient(circle, rgba(37, 99, 235, 0.2) 0%, rgba(37, 99, 235, 0.07) 52%, transparent 78%)',
-                filter: 'blur(80px)',
+                  'radial-gradient(circle, rgba(37, 99, 235, 0.2) 0%, rgba(37, 99, 235, 0.07) 48%, transparent 74%)',
               }}
             />
 
@@ -250,9 +251,9 @@ export function Hero({ onSelectDiscipline, onNavigateToSection }: HeroProps) {
           <div className="order-2 flex w-full flex-col items-center text-center lg:order-1 lg:col-span-6 lg:items-start lg:text-right">
             {/* Satin-Platinum & Ice-Glass Studio H1 (clamp(3.4rem, 8vw, 7rem)) */}
             <m.div
-              initial={prefersReduced ? false : { opacity: 0.01, y: 18 }}
+              initial={prefersReduced ? false : { opacity: 0.01, y: isMobile ? 10 : 18 }}
               animate={{ opacity: 1, y: 0 }}
-              transition={{ duration: 0.65, ease: [0.23, 1, 0.32, 1] }}
+              transition={{ duration: isMobile ? 0.38 : 0.65, ease: heroEase }}
               className="group/platinum relative inline-block max-w-full"
             >
               {/* Tiny Crisp 4-Point Sparkle Accenting Top Edge */}
@@ -301,9 +302,9 @@ export function Hero({ onSelectDiscipline, onNavigateToSection }: HeroProps) {
             {/* Sleek Bilingual Pairing: FABIO MICHAEL + Hairline Accent Rule */}
             <m.div
               dir="ltr"
-              initial={prefersReduced ? false : { opacity: 0.01, y: 10 }}
+              initial={prefersReduced ? false : { opacity: 0.01, y: isMobile ? 8 : 10 }}
               animate={{ opacity: 1, y: 0 }}
-              transition={{ duration: 0.56, delay: 0.09, ease: [0.23, 1, 0.32, 1] }}
+              transition={{ duration: isMobile ? 0.36 : 0.56, delay: isMobile ? 0.04 : 0.09, ease: heroEase }}
               className="mt-1.5 flex items-center justify-center gap-3.5 lg:justify-start"
             >
               <span
@@ -329,9 +330,9 @@ export function Hero({ onSelectDiscipline, onNavigateToSection }: HeroProps) {
             {/* English Headline (clamp(1.25rem, 2.6vw, 2.4rem)) + Locked Creative Sticker */}
             <m.div
               dir="ltr"
-              initial={prefersReduced ? false : { opacity: 0.01, y: 12 }}
+              initial={prefersReduced ? false : { opacity: 0.01, y: isMobile ? 8 : 12 }}
               animate={{ opacity: 1, y: 0 }}
-              transition={{ duration: 0.58, delay: 0.14, ease: [0.23, 1, 0.32, 1] }}
+              transition={{ duration: isMobile ? 0.38 : 0.58, delay: isMobile ? 0.06 : 0.14, ease: heroEase }}
               className="mt-3 flex max-w-full flex-wrap items-baseline justify-center gap-x-[clamp(0.65rem,1.4vw,1.25rem)] gap-y-2 lg:justify-start"
               style={{ fontSize: 'var(--type-en-headline)', lineHeight: 1.15 }}
             >
@@ -354,7 +355,7 @@ export function Hero({ onSelectDiscipline, onNavigateToSection }: HeroProps) {
 
               <span className="relative inline-block pb-[0.35em]">
                 <span
-                  className="font-en-script inline-block -rotate-2 whitespace-nowrap bg-gradient-to-r from-[#22D3EE] via-[#818CF8] to-[#A78BFA] bg-clip-text font-bold text-transparent drop-shadow-[0_0_24px_rgba(129,140,248,0.38)]"
+                  className="font-en-script inline-block -rotate-2 whitespace-nowrap bg-gradient-to-r from-[#22D3EE] via-[#818CF8] to-[#A78BFA] bg-clip-text font-bold text-transparent md:drop-shadow-[0_0_24px_rgba(129,140,248,0.38)]"
                   style={{ fontSize: '1.14em', lineHeight: 1.15 }}
                 >
                   Bold Visuals
@@ -372,9 +373,9 @@ export function Hero({ onSelectDiscipline, onNavigateToSection }: HeroProps) {
 
             {/* Fluid Arabic Subtitle (Clean Natural Egyptian Arabic — ZERO transliteration!) */}
             <m.p
-              initial={prefersReduced ? false : { opacity: 0.01, y: 14 }}
+              initial={prefersReduced ? false : { opacity: 0.01, y: isMobile ? 8 : 14 }}
               animate={{ opacity: 1, y: 0 }}
-              transition={{ duration: 0.62, delay: 0.22, ease: [0.23, 1, 0.32, 1] }}
+              transition={{ duration: isMobile ? 0.38 : 0.62, delay: isMobile ? 0.08 : 0.22, ease: heroEase }}
               className="font-ar-body mt-3.5 max-w-[60ch] font-medium text-[#E2E8F0]"
               style={{ fontSize: 'var(--type-hero-sub)', lineHeight: 1.65 }}
             >
@@ -383,9 +384,9 @@ export function Hero({ onSelectDiscipline, onNavigateToSection }: HeroProps) {
 
             {/* Distinct Short Natural Hand-Note + Curved Arrow Pointing to CTAs */}
             <m.div
-              initial={prefersReduced ? false : { opacity: 0.01, y: 10 }}
+              initial={prefersReduced ? false : { opacity: 0.01, y: isMobile ? 8 : 10 }}
               animate={{ opacity: 1, y: 0 }}
-              transition={{ duration: 0.55, delay: 0.28, ease: [0.23, 1, 0.32, 1] }}
+              transition={{ duration: isMobile ? 0.36 : 0.55, delay: isMobile ? 0.1 : 0.28, ease: heroEase }}
               className="mt-3 flex items-center justify-center gap-2 lg:justify-start"
             >
               <span
@@ -405,9 +406,9 @@ export function Hero({ onSelectDiscipline, onNavigateToSection }: HeroProps) {
 
             {/* Primary Magnetic WhatsApp CTA + Secondary Glass Explore CTA (clamp(0.95rem, 1.1vw, 1.12rem); min-h 48px) */}
             <m.div
-              initial={prefersReduced ? false : { opacity: 0.01, y: 16 }}
+              initial={prefersReduced ? false : { opacity: 0.01, y: isMobile ? 10 : 16 }}
               animate={{ opacity: 1, y: 0 }}
-              transition={{ duration: 0.64, delay: 0.32, ease: [0.23, 1, 0.32, 1] }}
+              transition={{ duration: isMobile ? 0.4 : 0.64, delay: isMobile ? 0.12 : 0.32, ease: heroEase }}
               className="mt-5 grid w-full max-w-[460px] grid-cols-2 items-center gap-2.5 sm:flex sm:w-auto sm:max-w-none sm:flex-wrap sm:justify-center sm:gap-4 lg:justify-start"
             >
               <LiquidGlass className="w-full rounded-full p-1 sm:w-auto">
@@ -445,9 +446,9 @@ export function Hero({ onSelectDiscipline, onNavigateToSection }: HeroProps) {
           ===================================================================== */}
       <div className="studio-container relative z-30 pb-5 sm:pb-8">
         <m.div
-          initial={prefersReduced ? false : { opacity: 0.01, y: 16 }}
+          initial={prefersReduced ? false : { opacity: 0.01, y: isMobile ? 10 : 16 }}
           animate={{ opacity: 1, y: 0 }}
-          transition={{ duration: 0.56, delay: 0.24, ease: [0.23, 1, 0.32, 1] }}
+          transition={{ duration: isMobile ? 0.38 : 0.56, delay: isMobile ? 0.12 : 0.24, ease: heroEase }}
         >
           <LiquidGlass className="rounded-[22px] border-indigo-300/25 shadow-[inset_0_1px_0_rgba(224,231,255,0.45),inset_0_-1px_0_rgba(129,140,248,0.3),0_26px_54px_-20px_rgba(0,0,0,0.88)] sm:rounded-[26px]">
             <div
